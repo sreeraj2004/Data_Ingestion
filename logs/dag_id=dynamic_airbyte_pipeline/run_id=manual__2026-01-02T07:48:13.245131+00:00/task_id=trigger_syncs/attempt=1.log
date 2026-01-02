@@ -1,0 +1,33 @@
+[2026-01-02T07:48:56.180+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T07:48:13.245131+00:00 [queued]>
+[2026-01-02T07:48:56.183+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T07:48:13.245131+00:00 [queued]>
+[2026-01-02T07:48:56.183+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T07:48:56.188+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): trigger_syncs> on 2026-01-02 07:48:13.245131+00:00
+[2026-01-02T07:48:56.189+0000] {standard_task_runner.py:60} INFO - Started process 900 to run task
+[2026-01-02T07:48:56.191+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'trigger_syncs', 'manual__2026-01-02T07:48:13.245131+00:00', '--job-id', '46', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmp72l593b5']
+[2026-01-02T07:48:56.192+0000] {standard_task_runner.py:88} INFO - Job 46: Subtask trigger_syncs
+[2026-01-02T07:48:56.208+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T07:48:13.245131+00:00 [running]> on host 36b7d482dd0b
+[2026-01-02T07:48:56.235+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='trigger_syncs' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T07:48:13.245131+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T07:48:13.245131+00:00'
+[2026-01-02T07:48:56.236+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-02T07:48:56.244+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"563c8b38-7376-4045-b4a9-c4ff534d400a","name":"postgres_analytics_to_bronze","sourceId":"16e90257-7726-4bf6-8c61-1bbf07d3b7bf","destinationId":"ba165fc2-af04-4cc6-b079-9aed649
+[2026-01-02T07:48:56.244+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (563c8b38-7376-4045-b4a9-c4ff534d400a)
+[2026-01-02T07:48:56.244+0000] {logging_mixin.py:188} INFO - ❌ Failed to trigger sync for postgres_analytics_to_bronze: 'AirbyteClient' object has no attribute 'trigger_sync'
+[2026-01-02T07:48:56.244+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: csv_finance_to_bronze (76bd50c3-f1a5-4215-a773-a6b745d6acc6)
+[2026-01-02T07:48:56.244+0000] {logging_mixin.py:188} INFO - ❌ Failed to trigger sync for csv_finance_to_bronze: 'AirbyteClient' object has no attribute 'trigger_sync'
+[2026-01-02T07:48:56.244+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (655563df-b572-4118-afef-2cdcbd5eb666)
+[2026-01-02T07:48:56.244+0000] {logging_mixin.py:188} INFO - ❌ Failed to trigger sync for mysql_sales_to_bronze: 'AirbyteClient' object has no attribute 'trigger_sync'
+[2026-01-02T07:48:56.245+0000] {logging_mixin.py:188} INFO - ❌ Failed to trigger 3 syncs: ['postgres_analytics_to_bronze', 'csv_finance_to_bronze', 'mysql_sales_to_bronze']
+[2026-01-02T07:48:56.245+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/dynamic_airbyte_dag.py", line 318, in trigger_syncs
+    raise Exception(error_msg)
+Exception: Failed to trigger 3 syncs: ['postgres_analytics_to_bronze', 'csv_finance_to_bronze', 'mysql_sales_to_bronze']
+[2026-01-02T07:48:56.248+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=dynamic_airbyte_pipeline, task_id=trigger_syncs, execution_date=20260102T074813, start_date=20260102T074856, end_date=20260102T074856
+[2026-01-02T07:48:56.252+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 46 for task trigger_syncs (Failed to trigger 3 syncs: ['postgres_analytics_to_bronze', 'csv_finance_to_bronze', 'mysql_sales_to_bronze']; 900)
+[2026-01-02T07:48:56.290+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-01-02T07:48:56.296+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

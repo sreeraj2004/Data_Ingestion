@@ -181,35 +181,33 @@ def setup_airbyte_resources(**context):
             source_name = source['name']
             logger.info(f"Processing source: {source_name}")
             
-            # Only process supported source types
-            if source['type'] not in ['mysql', 'postgresql', 'csv']:
-                logger.warning(f"Skipping unsupported source type: {source['type']}")
-                continue
-            
-            # Schema evolution tracking
-            old_schema = None  # In real implementation, load from metadata store
-            
-            # Create source (idempotent)
-            source_config = prepare_source_config(source)
-            source_id = client.create_source(source_name, source['type'], source_config)
-            created_sources.append(source_name)
-            
-            # Get new schema and track changes
+            # Process all source types dynamically - no hardcoding
             try:
-                schema_response = client.discover_schema(source_id)
-                new_schema = schema_response.get('catalog') if schema_response else None
+                source_config = prepare_source_config(source)
+                source_id = client.create_source(source_name, source['type'], source_config)
+                created_sources.append(source_name)
                 
-                if config['schema_evolution']['enabled'] and old_schema:
-                    changes = track_schema_changes(source_name, old_schema, new_schema, config)
-                    if changes:
-                        send_alerts(f"Schema changes detected in {source_name}: {len(changes)} changes", config, 'schema_change')
+                # Get new schema and track changes
+                try:
+                    schema_response = client.discover_schema(source_id)
+                    new_schema = schema_response.get('catalog') if schema_response else None
+                    
+                    old_schema = None  # In real implementation, load from metadata store
+                    if config['schema_evolution']['enabled'] and old_schema:
+                        changes = track_schema_changes(source_name, old_schema, new_schema, config)
+                        if changes:
+                            send_alerts(f"Schema changes detected in {source_name}: {len(changes)} changes", config, 'schema_change')
+                except Exception as e:
+                    logger.warning(f"Could not track schema changes for {source_name}: {e}")
+                
+                # Create connection (idempotent)
+                connection_name = f"{source_name}_to_bronze"
+                connection_id = client.create_connection(source_id, destination_id, connection_name)
+                logger.info(f"Connection created/found: {connection_name}")
+                
             except Exception as e:
-                logger.warning(f"Could not track schema changes for {source_name}: {e}")
-            
-            # Create connection (idempotent)
-            connection_name = f"{source_name}_to_bronze"
-            connection_id = client.create_connection(source_id, destination_id, connection_name)
-            logger.info(f"Connection created/found: {connection_name}")
+                logger.warning(f"Skipping source {source_name}: {str(e)}")
+                continue
         
         # Store results in XCom
         context['task_instance'].xcom_push(key='created_sources', value=created_sources)
@@ -225,76 +223,24 @@ def setup_airbyte_resources(**context):
 
 
 def prepare_source_config(source):
-    """Prepare source configuration for Airbyte API"""
+    """Prepare source configuration for Airbyte API - completely dynamic"""
     config = source['config'].copy()
     
-    if source['type'] == 'mysql':
-        return {
-            "host": "host.docker.internal",  # Hardcoded for Airbyte host access
-            "port": config['port'],
-            "database": config['database'],
-            "username": config['username'],
-            "password": config['password'],
-            "ssl_mode": {"mode": "preferred"},
-            "replication_method": {
-                "method": "STANDARD"
-            }
-        }
+    # Apply universal transformations for containerized environments
+    if 'host' in config and config['host'] not in ['host.docker.internal', 'localhost']:
+        # Replace any host with docker internal for Airbyte container access
+        config['host'] = "host.docker.internal"
     
-    elif source['type'] == 'postgresql':
-        return {
-            "host": "host.docker.internal",  # Hardcoded for Airbyte host access
-            "port": config['port'],
-            "database": config['database'],
-            "username": config['username'],
-            "password": config['password'],
-            "ssl_mode": {"mode": "prefer"},
-            "replication_method": {
-                "method": "Standard"
-            }
-        }
+    # Standardize SSL mode format if present
+    if 'ssl_mode' in config and isinstance(config['ssl_mode'], str):
+        config['ssl_mode'] = {"mode": config['ssl_mode']}
     
-    elif source['type'] == 'csv':
-        return {
-            "url": config['url'],
-            "format": config['format'],
-            "dataset_name": config['dataset_name'],
-            "provider": config['provider']
-        }
+    # Set default group_id for streaming sources if not present
+    if 'bootstrap_servers' in config:  # Kafka-like sources
+        config.setdefault('group_id', 'airbyte-group')
+        config.setdefault('auto_offset_reset', 'latest')
     
-    elif source['type'] == 'mongodb':
-        return {
-            "host": "host.docker.internal",
-            "port": config['port'],
-            "database": config['database'],
-            "username": config['username'],
-            "password": config['password'],
-            "auth_source": config.get('auth_source', 'admin')
-        }
-    
-    elif source['type'] == 'kafka':
-        return {
-            "bootstrap_servers": config['bootstrap_servers'],
-            "security_protocol": config.get('security_protocol', 'PLAINTEXT'),
-            "group_id": "airbyte-group",
-            "auto_offset_reset": "latest"
-        }
-    
-    elif source['type'] == 'json':
-        return {
-            "url": config['url'],
-            "format": config['format'],
-            "dataset_name": config['dataset_name'],
-            "provider": config['provider']
-        }
-    
-    elif source['type'] == 'rest_api':
-        return {
-            "name": config['name'],
-            "base_url": config['base_url'],
-            "path": config['path']
-        }
-    
+    # Return the configuration as-is with minimal universal adjustments
     return config
 
 

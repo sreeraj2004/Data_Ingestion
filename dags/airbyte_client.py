@@ -198,6 +198,8 @@ class AirbyteClient:
         except Exception as e:
             print(f"Error discovering schema: {e}")
         return None
+    
+    def trigger_sync(self, connection_id: str) -> Optional[Dict[str, Any]]:
         """Trigger a sync for a connection using public API"""
         payload = {
             "connectionId": connection_id,
