@@ -41,3 +41,401 @@
 2026-01-02 07:48:55,336 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_074855
 2026-01-02 07:48:55,353 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExceptionStack":[]} - trace_id:20260102_074855
 2026-01-02 07:48:55,363 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_074855
+2026-01-02 07:52:45,588 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_075245
+2026-01-02 07:52:45,602 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_075245
+2026-01-02 07:52:45,602 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_075245
+2026-01-02 07:52:45,623 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_075245
+2026-01-02 07:52:45,623 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_075245
+2026-01-02 07:52:45,647 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_075245
+2026-01-02 07:52:45,647 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_075245
+2026-01-02 07:52:45,669 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: required property 'database_config' not found \nSchema: \n{\n  \"type\" : \"object\",\n  \"title\" : \"MongoDb Source Spec\",\n  \"groups\" : [ {\n    \"id\" : \"connection\"\n  }, {\n    \"id\" : \"advanced\",\n    \"title\" : \"Advanced\"\n  } ],\n  \"$schema\" : \"http://json-schema.org/draft-07/schema#\",\n  \"required\" : [ \"database_config\" ],\n  \"properties\" : {\n    \"queue_size\" : {\n      \"max\" : 10000,\n      \"min\" : 1000,\n      \"type\" : \"integer\",\n      \"group\" : \"advanced\",\n      \"order\" : 9,\n      \"title\" : \"Size of the queue (Advanced)\",\n      \"default\" : 10000,\n      \"description\" : \"The size of the internal queue. This may interfere with memory consumption and efficiency of the connector, please be careful.\"\n    },\n    \"database_config\" : {\n      \"type\" : \"object\",\n      \"group\" : \"connection\",\n      \"oneOf\" : [ {\n        \"title\" : \"MongoDB Atlas Replica Set\",\n        \"required\" : [ \"cluster_type\", \"connection_string\", \"databases\", \"username\", \"password\", \"auth_source\" ],\n        \"properties\" : {\n          \"password\" : {\n            \"type\" : \"string\",\n            \"order\" : 5,\n            \"title\" : \"Password\",\n            \"description\" : \"The password associated with this username.\",\n            \"airbyte_secret\" : true\n          },\n          \"username\" : {\n            \"type\" : \"string\",\n            \"order\" : 4,\n            \"title\" : \"Username\",\n            \"description\" : \"The username which is used to access the database.\"\n          },\n          \"databases\" : {\n            \"type\" : \"array\",\n            \"items\" : {\n              \"type\" : \"string\"\n            },\n            \"order\" : 3,\n            \"title\" : \"Database Names\",\n            \"description\" : \"The names of the MongoDB databases that contain the collection(s) to replicate.\"\n          },\n          \"auth_source\" : {\n            \"type\" : \"string\",\n            \"order\" : 6,\n            \"title\" : \"Authentication Source\",\n            \"default\" : \"admin\",\n            \"examples\" : [ \"admin\" ],\n            \"description\" : \"The authentication source where the user information is stored.  See https://www.mongodb.com/docs/manual/reference/connection-string/#mongodb-urioption-urioption.authSource for more details.\"\n          },\n          \"cluster_type\" : {\n            \"type\" : \"string\",\n            \"const\" : \"ATLAS_REPLICA_SET\",\n            \"order\" : 1\n          },\n          \"schema_enforced\" : {\n            \"type\" : \"boolean\",\n            \"order\" : 7,\n            \"title\" : \"Schema Enforced\",\n            \"default\" : true,\n            \"always_show\" : true,\n            \"description\" : \"When enabled, syncs will validate and structure records against the stream's schema.\"\n          },\n          \"connection_string\" : {\n            \"type\" : \"string\",\n            \"order\" : 2,\n            \"title\" : \"Connection String\",\n            \"examples\" : [ \"mongodb+srv://cluster0.abcd1.mongodb.net/\" ],\n            \"description\" : \"The connection string of the cluster that you want to replicate.\"\n          }\n        },\n        \"description\" : \"MongoDB Atlas-hosted cluster configured as a replica set\",\n        \"additionalProperties\" : true\n      }, {\n        \"title\" : \"Self-Managed Replica Set\",\n        \"required\" : [ \"cluster_type\", \"connection_string\", \"databases\" ],\n        \"properties\" : {\n          \"password\" : {\n            \"type\" : \"string\",\n            \"order\" : 5,\n            \"title\" : \"Password\",\n            \"description\" : \"The password associated with this username.\",\n            \"airbyte_secret\" : true\n          },\n          \"username\" : {\n            \"type\" : \"string\",\n            \"order\" : 4,\n            \"title\" : \"Username\",\n            \"description\" : \"The username which is used to access the database.\"\n          },\n          \"databases\" : {\n            \"type\" : \"array\",\n            \"items\" : {\n              \"type\" : \"string\"\n            },\n            \"order\" : 3,\n            \"title\" : \"Database Names\",\n            \"description\" : \"The names of the MongoDB databases that contain the collection(s) to replicate.\"\n          },\n          \"auth_source\" : {\n            \"type\" : \"string\",\n            \"order\" : 6,\n            \"title\" : \"Authentication Source\",\n            \"default\" : \"admin\",\n            \"examples\" : [ \"admin\" ],\n            \"description\" : \"The authentication source where the user information is stored.\"\n          },\n          \"cluster_type\" : {\n            \"type\" : \"string\",\n            \"const\" : \"SELF_MANAGED_REPLICA_SET\",\n            \"order\" : 1\n          },\n          \"schema_enforced\" : {\n            \"type\" : \"boolean\",\n            \"order\" : 7,\n            \"title\" : \"Schema Enforced\",\n            \"default\" : true,\n            \"always_show\" : true,\n            \"description\" : \"When enabled, syncs will validate and structure records against the stream's schema.\"\n          },\n          \"connection_string\" : {\n            \"type\" : \"string\",\n            \"order\" : 2,\n            \"title\" : \"Connection String\",\n            \"examples\" : [ \"mongodb://example1.host.com:27017,example2.host.com:27017,example3.host.com:27017/\", \"mongodb://example.host.com:27017/\" ],\n            \"description\" : \"The connection string of the cluster that you want to replicate.  https://www.mongodb.com/docs/manual/reference/connection-string/#find-your-self-hosted-deployment-s-connection-string for more information.\"\n          }\n        },\n        \"description\" : \"MongoDB self-hosted cluster configured as a replica set\",\n        \"additionalProperties\" : true\n      } ],\n      \"order\" : 1,\n      \"title\" : \"Cluster Type\",\n      \"description\" : \"Configures the MongoDB cluster type.\",\n      \"display_type\" : \"radio\"\n    },\n    \"update_capture_mode\" : {\n      \"enum\" : [ \"Lookup\", \"Post Image\" ],\n      \"type\" : \"string\",\n      \"group\" : \"advanced\",\n      \"order\" : 13,\n      \"title\" : \"Capture mode (Advanced)\",\n      \"default\" : \"Lookup\",\n      \"description\" : \"Determines how Airbyte looks up the value of an updated document. If 'Lookup' is chosen, the current value of the document will be read. If 'Post Image' is chosen, then the version of the document immediately after an update will be read. WARNING : Severe data loss will occur if this option is chosen and the appropriate settings are not set on your Mongo instance : https://www.mongodb.com/docs/manual/changeStreams/#change-streams-with-document-pre-and-post-images.\"\n    },\n    \"discover_sample_size\" : {\n      \"type\" : \"integer\",\n      \"group\" : \"advanced\",\n      \"order\" : 10,\n      \"title\" : \"Document discovery sample size (Advanced)\",\n      \"default\" : 10000,\n      \"maximum\" : 100000,\n      \"minimum\" : 10,\n      \"description\" : \"The maximum number of documents to sample when attempting to discover the unique fields for a collection.\"\n    },\n    \"initial_waiting_seconds\" : {\n      \"max\" : 1200,\n      \"min\" : 120,\n      \"type\" : \"integer\",\n      \"group\" : \"advanced\",\n      \"order\" : 8,\n      \"title\" : \"Initial Waiting Time in Seconds (Advanced)\",\n      \"default\" : 300,\n      \"description\" : \"The amount of time the connector will wait when it launches to determine if there is new data to sync or not. Defaults to 300 seconds. Valid range: 120 seconds to 1200 seconds.\"\n    },\n    \"discover_timeout_seconds\" : {\n      \"type\" : \"integer\",\n      \"group\" : \"advanced\",\n      \"order\" : 11,\n      \"title\" : \"Document discovery timeout in seconds (Advanced)\",\n      \"default\" : 600,\n      \"maximum\" : 1200,\n      \"minimum\" : 5,\n      \"description\" : \"The amount of time the connector will wait when it discovers a document. Defaults to 600 seconds. Valid range: 5 seconds to 1200 seconds.\"\n    },\n    \"initial_load_timeout_hours\" : {\n      \"max\" : 24,\n      \"min\" : 4,\n      \"type\" : \"integer\",\n      \"group\" : \"advanced\",\n      \"order\" : 14,\n      \"title\" : \"Initial Load Timeout in Hours (Advanced)\",\n      \"default\" : 8,\n      \"description\" : \"The amount of time an initial load is allowed to continue for before catching up on CDC logs.\"\n    },\n    \"invalid_cdc_cursor_position_behavior\" : {\n      \"enum\" : [ \"Fail sync\", \"Re-sync data\" ],\n      \"type\" : \"string\",\n      \"group\" : \"advanced\",\n      \"order\" : 12,\n      \"title\" : \"Invalid CDC position behavior (Advanced)\",\n      \"default\" : \"Fail sync\",\n      \"description\" : \"Determines whether Airbyte should fail or re-sync data in case of an stale/invalid cursor value into the WAL. If 'Fail sync' is chosen, a user will have to manually reset the connection before being able to continue syncing data. If 'Re-sync data' is chosen, Airbyte will automatically trigger a refresh but could lead to higher cloud costs and data loss.\"\n    }\n  },\n  \"additionalProperties\" : true\n}","exceptionClassName":"io.airbyte.commons.server.errors.BadObjectSchemaKnownException","exceptionStack":[],"rootCauseExceptionStack":[]} - trace_id:20260102_075245
+2026-01-02 07:52:45,669 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_075245
+2026-01-02 07:52:45,686 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExceptionStack":[]} - trace_id:20260102_075245
+2026-01-02 07:52:45,686 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_075245
+2026-01-02 07:52:45,710 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_075245
+2026-01-02 07:52:45,710 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_075245
+2026-01-02 07:52:45,725 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExceptionStack":[]} - trace_id:20260102_075245
+2026-01-02 07:52:45,725 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_075245
+2026-01-02 07:52:45,742 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExceptionStack":[]} - trace_id:20260102_075245
+2026-01-02 07:52:45,753 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_075245
+2026-01-02 07:54:29,696 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_075429
+2026-01-02 07:54:29,707 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_075429
+2026-01-02 07:54:29,707 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_075429
+2026-01-02 07:54:29,730 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_075429
+2026-01-02 07:54:29,730 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_075429
+2026-01-02 07:54:29,755 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_075429
+2026-01-02 07:54:29,755 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_075429
+2026-01-02 07:54:29,776 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_075429
+2026-01-02 07:54:29,776 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_075429
+2026-01-02 07:54:29,796 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 404 - {"message":"Internal Server Error: Could not find configuration for STANDARD_SOURCE_DEFINITION: c4cfaaf4-1b2f-44c1-9f7c-7b2b2b2b2b2b.","exceptionClassName":"io.airbyte.co... - trace_id:20260102_075429
+2026-01-02 07:54:29,796 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_075429
+2026-01-02 07:54:29,821 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_075429
+2026-01-02 07:54:29,822 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_075429
+2026-01-02 07:54:29,845 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_075429
+2026-01-02 07:54:29,845 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_075429
+2026-01-02 07:54:29,873 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_075429
+2026-01-02 07:54:29,884 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_075429
+2026-01-02 07:56:11,836 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_075611
+2026-01-02 07:56:11,845 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_075611
+2026-01-02 07:56:11,846 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_075611
+2026-01-02 07:56:11,869 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_075611
+2026-01-02 07:56:11,869 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_075611
+2026-01-02 07:56:11,891 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_075611
+2026-01-02 07:56:11,891 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_075611
+2026-01-02 07:56:11,912 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_075611
+2026-01-02 07:56:11,912 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_075611
+2026-01-02 07:56:11,932 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 404 - {"message":"Internal Server Error: Could not find configuration for STANDARD_SOURCE_DEFINITION: c4cfaaf4-1b2f-44c1-9f7c-7b2b2b2b2b2b.","exceptionClassName":"io.airbyte.co... - trace_id:20260102_075611
+2026-01-02 07:56:11,932 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_075611
+2026-01-02 07:56:11,955 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_075611
+2026-01-02 07:56:11,955 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_075611
+2026-01-02 07:56:11,972 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_075611
+2026-01-02 07:56:11,972 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_075611
+2026-01-02 07:56:11,995 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_075611
+2026-01-02 07:56:12,005 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_075611
+2026-01-02 07:59:03,301 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_075903
+2026-01-02 07:59:03,311 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_075903
+2026-01-02 07:59:03,311 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_075903
+2026-01-02 07:59:03,333 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_075903
+2026-01-02 07:59:03,333 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_075903
+2026-01-02 07:59:03,356 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_075903
+2026-01-02 07:59:03,356 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_075903
+2026-01-02 07:59:03,375 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_075903
+2026-01-02 07:59:03,375 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_075903
+2026-01-02 07:59:03,391 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_075903
+2026-01-02 07:59:03,391 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_075903
+2026-01-02 07:59:03,413 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_075903
+2026-01-02 07:59:03,413 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_075903
+2026-01-02 07:59:03,430 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_075903
+2026-01-02 07:59:03,431 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_075903
+2026-01-02 07:59:03,452 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_075903
+2026-01-02 07:59:03,461 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_075903
+2026-01-02 08:02:33,974 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_080233
+2026-01-02 08:02:33,987 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_080233
+2026-01-02 08:02:33,988 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_080233
+2026-01-02 08:02:34,010 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_080233
+2026-01-02 08:02:34,010 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_080233
+2026-01-02 08:02:34,034 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_080233
+2026-01-02 08:02:34,035 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_080233
+2026-01-02 08:02:34,055 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $.d... - trace_id:20260102_080233
+2026-01-02 08:02:34,055 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_080233
+2026-01-02 08:02:34,072 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_080233
+2026-01-02 08:02:34,072 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_080233
+2026-01-02 08:02:34,094 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_080233
+2026-01-02 08:02:34,094 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_080233
+2026-01-02 08:02:34,111 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_080233
+2026-01-02 08:02:34,112 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_080233
+2026-01-02 08:02:34,135 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_080233
+2026-01-02 08:02:34,145 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_080233
+2026-01-02 09:02:59,633 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_090259
+2026-01-02 09:02:59,667 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_090259
+2026-01-02 09:02:59,667 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_090259
+2026-01-02 09:02:59,709 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_090259
+2026-01-02 09:02:59,709 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_090259
+2026-01-02 09:02:59,737 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_090259
+2026-01-02 09:02:59,737 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_090259
+2026-01-02 09:02:59,767 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $.d... - trace_id:20260102_090259
+2026-01-02 09:02:59,768 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_090259
+2026-01-02 09:02:59,788 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_090259
+2026-01-02 09:02:59,788 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_090259
+2026-01-02 09:02:59,813 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_090259
+2026-01-02 09:02:59,813 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_090259
+2026-01-02 09:02:59,840 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_090259
+2026-01-02 09:02:59,840 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_090259
+2026-01-02 09:02:59,866 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_090259
+2026-01-02 09:02:59,878 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_090259
+2026-01-02 09:06:00,537 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_090600
+2026-01-02 09:06:00,552 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_090600
+2026-01-02 09:06:00,552 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_090600
+2026-01-02 09:06:00,576 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_090600
+2026-01-02 09:06:00,577 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_090600
+2026-01-02 09:06:00,604 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_090600
+2026-01-02 09:06:00,604 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_090600
+2026-01-02 09:06:00,627 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_090600
+2026-01-02 09:06:00,627 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_090600
+2026-01-02 09:06:00,644 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_090600
+2026-01-02 09:06:00,645 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_090600
+2026-01-02 09:06:00,669 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_090600
+2026-01-02 09:06:00,669 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_090600
+2026-01-02 09:06:00,688 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_090600
+2026-01-02 09:06:00,689 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_090600
+2026-01-02 09:06:00,716 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_090600
+2026-01-02 09:06:00,728 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_090600
+2026-01-02 09:09:18,332 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_090918
+2026-01-02 09:09:18,336 - pipeline - ERROR - Failed to setup Airbyte resources: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/v1/destinations/create (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffffac621910>: Failed to establish a new connection: [Errno 111] Connection refused')) - trace_id:20260102_090918
+2026-01-02 09:11:26,425 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_091126
+2026-01-02 09:11:26,428 - pipeline - ERROR - Failed to setup Airbyte resources: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/v1/destinations/create (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0xffffac5ff1f0>: Failed to establish a new connection: [Errno 111] Connection refused')) - trace_id:20260102_091126
+2026-01-02 09:12:33,012 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_091233
+2026-01-02 09:12:33,024 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_091233
+2026-01-02 09:12:33,024 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_091233
+2026-01-02 09:12:33,051 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_091233
+2026-01-02 09:12:33,051 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_091233
+2026-01-02 09:12:33,076 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_091233
+2026-01-02 09:12:33,077 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_091233
+2026-01-02 09:12:33,098 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091233
+2026-01-02 09:12:33,098 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_091233
+2026-01-02 09:12:33,115 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_091233
+2026-01-02 09:12:33,116 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_091233
+2026-01-02 09:12:33,140 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_091233
+2026-01-02 09:12:33,141 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_091233
+2026-01-02 09:12:33,159 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091233
+2026-01-02 09:12:33,160 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_091233
+2026-01-02 09:12:33,186 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091233
+2026-01-02 09:12:33,198 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_091233
+2026-01-02 09:14:18,995 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_091418
+2026-01-02 09:14:19,029 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_091418
+2026-01-02 09:14:19,030 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_091418
+2026-01-02 09:14:19,054 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_091418
+2026-01-02 09:14:19,054 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_091418
+2026-01-02 09:14:19,074 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_091418
+2026-01-02 09:14:19,075 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_091418
+2026-01-02 09:14:19,094 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091418
+2026-01-02 09:14:19,095 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_091418
+2026-01-02 09:14:19,110 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_091418
+2026-01-02 09:14:19,111 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_091418
+2026-01-02 09:14:19,137 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_091418
+2026-01-02 09:14:19,137 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_091418
+2026-01-02 09:14:19,153 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091418
+2026-01-02 09:14:19,153 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_091418
+2026-01-02 09:14:19,188 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091418
+2026-01-02 09:14:19,199 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_091418
+2026-01-02 09:15:41,059 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_091541
+2026-01-02 09:15:41,077 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_091541
+2026-01-02 09:15:41,077 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_091541
+2026-01-02 09:15:41,103 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_091541
+2026-01-02 09:15:41,104 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_091541
+2026-01-02 09:15:41,128 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_091541
+2026-01-02 09:15:41,129 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_091541
+2026-01-02 09:15:41,159 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091541
+2026-01-02 09:15:41,160 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_091541
+2026-01-02 09:15:41,183 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_091541
+2026-01-02 09:15:41,184 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_091541
+2026-01-02 09:15:41,211 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_091541
+2026-01-02 09:15:41,212 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_091541
+2026-01-02 09:15:41,234 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091541
+2026-01-02 09:15:41,234 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_091541
+2026-01-02 09:15:41,260 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091541
+2026-01-02 09:15:41,270 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_091541
+2026-01-02 09:16:38,942 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_091638
+2026-01-02 09:16:38,958 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_091638
+2026-01-02 09:16:38,958 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_091638
+2026-01-02 09:16:38,984 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_091638
+2026-01-02 09:16:38,985 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_091638
+2026-01-02 09:16:39,012 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_091638
+2026-01-02 09:16:39,012 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_091638
+2026-01-02 09:16:39,033 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091638
+2026-01-02 09:16:39,033 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_091638
+2026-01-02 09:16:39,052 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_091638
+2026-01-02 09:16:39,053 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_091638
+2026-01-02 09:16:39,078 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_091638
+2026-01-02 09:16:39,078 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_091638
+2026-01-02 09:16:39,100 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091638
+2026-01-02 09:16:39,101 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_091638
+2026-01-02 09:16:39,130 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091638
+2026-01-02 09:16:39,153 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_091638
+2026-01-02 09:18:10,269 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_091810
+2026-01-02 09:18:10,298 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_091810
+2026-01-02 09:18:10,299 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_091810
+2026-01-02 09:18:10,402 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_091810
+2026-01-02 09:18:10,402 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_091810
+2026-01-02 09:18:10,445 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_091810
+2026-01-02 09:18:10,445 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_091810
+2026-01-02 09:18:10,499 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_091810
+2026-01-02 09:18:10,500 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_091810
+2026-01-02 09:18:10,533 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_091810
+2026-01-02 09:18:10,533 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_091810
+2026-01-02 09:18:10,573 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_091810
+2026-01-02 09:18:10,574 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_091810
+2026-01-02 09:18:23,030 - pipeline - WARNING - Skipping source json_logs: 'catalog'... - trace_id:20260102_091810
+2026-01-02 09:18:23,030 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_091810
+2026-01-02 09:18:23,061 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_091810
+2026-01-02 09:18:23,071 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_091810
+2026-01-02 09:20:38,028 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_092038
+2026-01-02 09:20:38,045 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_092038
+2026-01-02 09:20:38,046 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_092038
+2026-01-02 09:20:38,079 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_092038
+2026-01-02 09:20:38,080 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_092038
+2026-01-02 09:20:38,110 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_092038
+2026-01-02 09:20:38,110 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_092038
+2026-01-02 09:20:38,135 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_092038
+2026-01-02 09:20:38,136 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_092038
+2026-01-02 09:20:38,158 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_092038
+2026-01-02 09:20:38,159 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_092038
+2026-01-02 09:20:38,188 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_092038
+2026-01-02 09:20:38,189 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_092038
+2026-01-02 09:20:50,802 - pipeline - WARNING - Skipping source json_logs: 'catalog'... - trace_id:20260102_092038
+2026-01-02 09:20:50,802 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_092038
+2026-01-02 09:20:50,829 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_092038
+2026-01-02 09:20:50,843 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_092038
+2026-01-02 09:21:43,559 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_092143
+2026-01-02 09:21:43,573 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_092143
+2026-01-02 09:21:43,573 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_092143
+2026-01-02 09:21:43,611 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_092143
+2026-01-02 09:21:43,611 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_092143
+2026-01-02 09:21:43,657 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_092143
+2026-01-02 09:21:43,657 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_092143
+2026-01-02 09:21:43,688 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_092143
+2026-01-02 09:21:43,688 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_092143
+2026-01-02 09:21:43,713 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_092143
+2026-01-02 09:21:43,714 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_092143
+2026-01-02 09:21:43,754 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_092143
+2026-01-02 09:21:43,754 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_092143
+2026-01-02 09:22:45,890 - pipeline - WARNING - Skipping source json_logs: Failed to discover schema: <html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+... - trace_id:20260102_092143
+2026-01-02 09:22:45,902 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_092143
+2026-01-02 09:22:45,996 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 502 - <html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+... - trace_id:20260102_092143
+2026-01-02 09:22:46,086 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_092143
+2026-01-02 09:25:18,117 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_092518
+2026-01-02 09:25:18,465 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_092518
+2026-01-02 09:25:18,465 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_092518
+2026-01-02 09:25:18,658 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_092518
+2026-01-02 09:25:18,658 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_092518
+2026-01-02 09:25:18,708 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_092518
+2026-01-02 09:25:18,709 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_092518
+2026-01-02 09:25:18,784 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_092518
+2026-01-02 09:25:18,785 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_092518
+2026-01-02 09:25:18,825 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_092518
+2026-01-02 09:25:18,826 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_092518
+2026-01-02 09:25:18,897 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_092518
+2026-01-02 09:25:18,897 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_092518
+2026-01-02 09:25:32,173 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_092518
+2026-01-02 09:25:32,173 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_092518
+2026-01-02 09:25:32,203 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_092518
+2026-01-02 09:25:32,214 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_092518
+2026-01-02 09:28:47,998 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_092847
+2026-01-02 09:28:48,018 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_092847
+2026-01-02 09:28:48,019 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_092847
+2026-01-02 09:28:48,060 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_092847
+2026-01-02 09:28:48,060 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_092847
+2026-01-02 09:28:48,098 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_092847
+2026-01-02 09:28:48,098 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_092847
+2026-01-02 09:28:48,131 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_092847
+2026-01-02 09:28:48,131 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_092847
+2026-01-02 09:28:48,156 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_092847
+2026-01-02 09:28:48,156 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_092847
+2026-01-02 09:28:48,191 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_092847
+2026-01-02 09:28:48,191 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_092847
+2026-01-02 09:28:54,237 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_092847
+2026-01-02 09:28:54,237 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_092847
+2026-01-02 09:28:54,268 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_092847
+2026-01-02 09:28:54,277 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_092847
+2026-01-02 09:31:23,331 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_093123
+2026-01-02 09:31:23,345 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_093123
+2026-01-02 09:31:23,345 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_093123
+2026-01-02 09:31:23,376 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_093123
+2026-01-02 09:31:23,377 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_093123
+2026-01-02 09:31:23,406 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_093123
+2026-01-02 09:31:23,407 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_093123
+2026-01-02 09:31:23,433 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_093123
+2026-01-02 09:31:23,434 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_093123
+2026-01-02 09:31:23,463 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_093123
+2026-01-02 09:31:23,464 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_093123
+2026-01-02 09:31:23,501 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_093123
+2026-01-02 09:31:23,501 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_093123
+2026-01-02 09:31:37,140 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_093123
+2026-01-02 09:31:37,140 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_093123
+2026-01-02 09:31:37,163 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_093123
+2026-01-02 09:31:37,183 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_093123
+2026-01-02 09:33:04,709 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_093304
+2026-01-02 09:33:04,741 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_093304
+2026-01-02 09:33:04,741 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_093304
+2026-01-02 09:33:04,824 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_093304
+2026-01-02 09:33:04,824 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_093304
+2026-01-02 09:33:04,862 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_093304
+2026-01-02 09:33:04,863 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_093304
+2026-01-02 09:33:04,911 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_093304
+2026-01-02 09:33:04,912 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_093304
+2026-01-02 09:33:04,939 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_093304
+2026-01-02 09:33:04,939 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_093304
+2026-01-02 09:33:04,977 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_093304
+2026-01-02 09:33:04,977 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_093304
+2026-01-02 09:33:19,024 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_093304
+2026-01-02 09:33:19,025 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_093304
+2026-01-02 09:33:19,060 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_093304
+2026-01-02 09:33:19,079 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_093304
+2026-01-02 09:34:13,109 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_093413
+2026-01-02 09:34:13,126 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_093413
+2026-01-02 09:34:13,126 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_093413
+2026-01-02 09:34:13,169 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_093413
+2026-01-02 09:34:13,169 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_093413
+2026-01-02 09:34:13,210 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_093413
+2026-01-02 09:34:13,210 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_093413
+2026-01-02 09:34:13,243 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_093413
+2026-01-02 09:34:13,244 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_093413
+2026-01-02 09:34:13,273 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_093413
+2026-01-02 09:34:13,273 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_093413
+2026-01-02 09:34:22,408 - pipeline - WARNING - Connection attempt 1 failed for csv_finance, retrying... - trace_id:20260102_093413
+2026-01-02 09:34:27,428 - pipeline - WARNING - Connection attempt 2 failed for csv_finance, retrying... - trace_id:20260102_093413
+2026-01-02 09:34:32,448 - pipeline - WARNING - Failed to create connection for csv_finance after 3 attempts: Connection creation failed: 503 - <html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>nginx</cen... - trace_id:20260102_093413
+2026-01-02 09:34:32,448 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_093413
+2026-01-02 09:34:32,455 - pipeline - WARNING - Skipping source json_logs: Source creation failed: 503 - <html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>nginx</center>... - trace_id:20260102_093413
+2026-01-02 09:34:32,456 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_093413
+2026-01-02 09:34:32,462 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 503 - <html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>nginx</center>... - trace_id:20260102_093413
+2026-01-02 09:34:32,475 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_093413
+2026-01-02 09:35:43,604 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_093543
+2026-01-02 09:35:43,669 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_093543
+2026-01-02 09:35:43,669 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_093543
+2026-01-02 09:35:43,771 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_093543
+2026-01-02 09:35:43,771 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_093543
+2026-01-02 09:35:43,814 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_093543
+2026-01-02 09:35:43,815 - pipeline - INFO - Processing source: mongodb_events - trace_id:20260102_093543
+2026-01-02 09:35:43,869 - pipeline - WARNING - Skipping source mongodb_events: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $: ... - trace_id:20260102_093543
+2026-01-02 09:35:43,870 - pipeline - INFO - Processing source: kafka_events - trace_id:20260102_093543
+2026-01-02 09:35:43,900 - pipeline - WARNING - Skipping source kafka_events: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_093543
+2026-01-02 09:35:43,901 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_093543
+2026-01-02 09:35:56,972 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_093543
+2026-01-02 09:35:56,972 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_093543
+2026-01-02 09:36:08,951 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_093543
+2026-01-02 09:36:08,952 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_093543
+2026-01-02 09:36:08,983 - pipeline - WARNING - Skipping source api_external_data: Source creation failed: 500 - {"message":"Internal Server Error: getSourceDefinitionId(...) must not be null","exceptionClassName":"java.lang.NullPointerException","exceptionStack":[],"rootCauseExcept... - trace_id:20260102_093543
+2026-01-02 09:36:08,995 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_093543
+2026-01-02 09:38:43,029 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_093843
+2026-01-02 09:38:43,325 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_093843
+2026-01-02 09:38:43,325 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_093843
+2026-01-02 09:38:43,448 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_093843
+2026-01-02 09:38:43,449 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_093843
+2026-01-02 09:38:43,501 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_093843
+2026-01-02 09:38:43,501 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_093843
+2026-01-02 09:38:51,912 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_093843
+2026-01-02 09:38:51,912 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_093843
+2026-01-02 09:38:57,683 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_093843
+2026-01-02 09:38:57,683 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_093843
+2026-01-02 09:39:24,808 - pipeline - INFO - Connection created/found: api_external_data_to_bronze - trace_id:20260102_093843
+2026-01-02 09:39:24,822 - pipeline - INFO - ✅ Successfully processed 5 sources - trace_id:20260102_093843
+2026-01-02 09:39:33,455 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_093933
+2026-01-02 09:39:33,490 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_093933
+2026-01-02 09:39:33,491 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_093933
+2026-01-02 09:39:33,547 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_093933
+2026-01-02 09:39:33,548 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_093933
+2026-01-02 09:39:33,597 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_093933
+2026-01-02 09:39:33,597 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_093933
+2026-01-02 09:39:33,647 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_093933
+2026-01-02 09:39:33,649 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_093933
+2026-01-02 09:39:33,722 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_093933
+2026-01-02 09:39:33,723 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_093933
+2026-01-02 09:39:33,801 - pipeline - INFO - Connection created/found: api_external_data_to_bronze - trace_id:20260102_093933
+2026-01-02 09:39:33,828 - pipeline - INFO - ✅ Successfully processed 5 sources - trace_id:20260102_093933

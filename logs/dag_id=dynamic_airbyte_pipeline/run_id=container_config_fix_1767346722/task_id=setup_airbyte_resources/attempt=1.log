@@ -1,0 +1,77 @@
+[2026-01-02T09:38:42.946+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources container_config_fix_1767346722 [queued]>
+[2026-01-02T09:38:42.950+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources container_config_fix_1767346722 [queued]>
+[2026-01-02T09:38:42.950+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T09:38:42.956+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): setup_airbyte_resources> on 2025-01-02 18:00:00+00:00
+[2026-01-02T09:38:42.958+0000] {standard_task_runner.py:60} INFO - Started process 187 to run task
+[2026-01-02T09:38:42.960+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'setup_airbyte_resources', 'container_config_fix_1767346722', '--job-id', '92', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmpigxoa98e']
+[2026-01-02T09:38:42.961+0000] {standard_task_runner.py:88} INFO - Job 92: Subtask setup_airbyte_resources
+[2026-01-02T09:38:42.981+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources container_config_fix_1767346722 [running]> on host bc9496b6f5ca
+[2026-01-02T09:38:43.015+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='setup_airbyte_resources' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T18:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='container_config_fix_1767346722'
+[2026-01-02T09:38:43.016+0000] {logging_mixin.py:188} INFO - ✅ Loaded config from: /opt/***/dags/pipeline-config-updated.yaml
+[2026-01-02T09:38:43.029+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-02T09:38:43.029+0000] {dynamic_airbyte_dag.py:162} INFO - Starting Airbyte resource setup
+[2026-01-02T09:38:43.030+0000] {logging_mixin.py:188} INFO - Checking for existing destination: minio_bronze
+[2026-01-02T09:38:43.030+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/destinations?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-02T09:38:43.325+0000] {logging_mixin.py:188} INFO - List destinations response: 200
+[2026-01-02T09:38:43.325+0000] {logging_mixin.py:188} INFO - Found 1 destinations: ['minio_bronze']
+[2026-01-02T09:38:43.325+0000] {logging_mixin.py:188} INFO - Destination minio_bronze already exists with ID: ba165fc2-af04-4cc6-b079-9aed649bd43e
+[2026-01-02T09:38:43.325+0000] {dynamic_airbyte_dag.py:183} INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e
+[2026-01-02T09:38:43.325+0000] {dynamic_airbyte_dag.py:193} INFO - Processing source: mysql_sales
+[2026-01-02T09:38:43.326+0000] {logging_mixin.py:188} INFO - Checking for existing source: mysql_sales
+[2026-01-02T09:38:43.326+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-02T09:38:43.369+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-02T09:38:43.369+0000] {logging_mixin.py:188} INFO - Found 4 sources: ['mysql_sales', 'postgres_analytics', 'json_logs', 'csv_finance']
+[2026-01-02T09:38:43.370+0000] {logging_mixin.py:188} INFO - Source mysql_sales already exists with ID: 6ae77a5a-d9ca-4e9c-83c1-efae7f5e2437
+[2026-01-02T09:38:43.447+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"563c8b38-7376-4045-b4a9-c4ff534d400a","name":"postgres_analytics_to_bronze","sourceId":"16e90257-7726-4bf6-8c61-1bbf07d3b7bf","destinationId":"ba165fc2-af04-4cc6-b079-9aed649
+[2026-01-02T09:38:43.448+0000] {logging_mixin.py:188} INFO - Connection mysql_sales_to_bronze already exists with ID: 655563df-b572-4118-afef-2cdcbd5eb666
+[2026-01-02T09:38:43.448+0000] {dynamic_airbyte_dag.py:220} INFO - Connection created/found: mysql_sales_to_bronze
+[2026-01-02T09:38:43.449+0000] {dynamic_airbyte_dag.py:193} INFO - Processing source: postgres_analytics
+[2026-01-02T09:38:43.449+0000] {logging_mixin.py:188} INFO - Checking for existing source: postgres_analytics
+[2026-01-02T09:38:43.449+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-02T09:38:43.479+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-02T09:38:43.479+0000] {logging_mixin.py:188} INFO - Found 4 sources: ['mysql_sales', 'postgres_analytics', 'json_logs', 'csv_finance']
+[2026-01-02T09:38:43.479+0000] {logging_mixin.py:188} INFO - Source postgres_analytics already exists with ID: 16e90257-7726-4bf6-8c61-1bbf07d3b7bf
+[2026-01-02T09:38:43.501+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"563c8b38-7376-4045-b4a9-c4ff534d400a","name":"postgres_analytics_to_bronze","sourceId":"16e90257-7726-4bf6-8c61-1bbf07d3b7bf","destinationId":"ba165fc2-af04-4cc6-b079-9aed649
+[2026-01-02T09:38:43.501+0000] {logging_mixin.py:188} INFO - Connection postgres_analytics_to_bronze already exists with ID: 563c8b38-7376-4045-b4a9-c4ff534d400a
+[2026-01-02T09:38:43.501+0000] {dynamic_airbyte_dag.py:220} INFO - Connection created/found: postgres_analytics_to_bronze
+[2026-01-02T09:38:43.501+0000] {dynamic_airbyte_dag.py:193} INFO - Processing source: csv_finance
+[2026-01-02T09:38:43.502+0000] {logging_mixin.py:188} INFO - Checking for existing source: csv_finance
+[2026-01-02T09:38:43.502+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-02T09:38:43.530+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-02T09:38:43.531+0000] {logging_mixin.py:188} INFO - Found 4 sources: ['mysql_sales', 'postgres_analytics', 'json_logs', 'csv_finance']
+[2026-01-02T09:38:43.531+0000] {logging_mixin.py:188} INFO - Source csv_finance already exists with ID: 4dbcb45b-eed5-46f6-a214-1c7d65c52434
+[2026-01-02T09:38:43.531+0000] {logging_mixin.py:188} INFO - Configuration changed for csv_finance, updating source...
+[2026-01-02T09:38:43.603+0000] {logging_mixin.py:188} INFO - Deleted old source: 204
+[2026-01-02T09:38:43.603+0000] {logging_mixin.py:188} INFO - Creating new source: csv_finance
+[2026-01-02T09:38:43.647+0000] {logging_mixin.py:188} INFO - Source creation response: 200 - {"sourceDefinitionId":"778daa7c-feaf-4db6-96f3-70fd645acc77","sourceId":"ee387be4-418e-4c21-b675-3d9f802f70f4","workspaceId":"9d8c6b20-215f-4c7e-a0fd-b82955e621f4","connectionConfiguration":{"url":"https://people.sc.fsu.edu/~jburkardt/data/csv/cities.csv","format":"csv","provider":{"storage":"HTTPS"},"dataset_name":"finance_data"},"name":"csv_finance","sourceName":"File (CSV, JSON, Excel, Feather, Parquet)","icon":"https://connectors.airbyte.com/files/metadata/airbyte/source-file/latest/icon.svg","isVersionOverrideApplied":false,"isEntitled":true,"supportState":"supported","createdAt":1767346723,"connectionJobStatuses":{}}
+[2026-01-02T09:38:51.810+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"563c8b38-7376-4045-b4a9-c4ff534d400a","name":"postgres_analytics_to_bronze","sourceId":"16e90257-7726-4bf6-8c61-1bbf07d3b7bf","destinationId":"ba165fc2-af04-4cc6-b079-9aed649
+[2026-01-02T09:38:51.819+0000] {logging_mixin.py:188} INFO - Schema discovery successful for csv_finance_to_bronze
+[2026-01-02T09:38:51.912+0000] {dynamic_airbyte_dag.py:220} INFO - Connection created/found: csv_finance_to_bronze
+[2026-01-02T09:38:51.912+0000] {dynamic_airbyte_dag.py:193} INFO - Processing source: json_logs
+[2026-01-02T09:38:51.913+0000] {logging_mixin.py:188} INFO - Checking for existing source: json_logs
+[2026-01-02T09:38:51.913+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-02T09:38:51.942+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-02T09:38:51.943+0000] {logging_mixin.py:188} INFO - Found 4 sources: ['mysql_sales', 'postgres_analytics', 'json_logs', 'csv_finance']
+[2026-01-02T09:38:51.943+0000] {logging_mixin.py:188} INFO - Source json_logs already exists with ID: 0a064346-6c98-44ab-bc89-3ce3ee07c9e9
+[2026-01-02T09:38:51.943+0000] {logging_mixin.py:188} INFO - Configuration changed for json_logs, updating source...
+[2026-01-02T09:38:51.971+0000] {logging_mixin.py:188} INFO - Deleted old source: 204
+[2026-01-02T09:38:51.972+0000] {logging_mixin.py:188} INFO - Creating new source: json_logs
+[2026-01-02T09:38:51.988+0000] {logging_mixin.py:188} INFO - Source creation response: 200 - {"sourceDefinitionId":"778daa7c-feaf-4db6-96f3-70fd645acc77","sourceId":"f2b72649-e0b6-4f9c-babb-67ef0521f7f8","workspaceId":"9d8c6b20-215f-4c7e-a0fd-b82955e621f4","connectionConfiguration":{"url":"https://jsonplaceholder.typicode.com/users","format":"json","provider":{"storage":"HTTPS"},"dataset_name":"user_data"},"name":"json_logs","sourceName":"File (CSV, JSON, Excel, Feather, Parquet)","icon":"https://connectors.airbyte.com/files/metadata/airbyte/source-file/latest/icon.svg","isVersionOverrideApplied":false,"isEntitled":true,"supportState":"supported","createdAt":1767346731,"connectionJobStatuses":{}}
+[2026-01-02T09:38:57.638+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"563c8b38-7376-4045-b4a9-c4ff534d400a","name":"postgres_analytics_to_bronze","sourceId":"16e90257-7726-4bf6-8c61-1bbf07d3b7bf","destinationId":"ba165fc2-af04-4cc6-b079-9aed649
+[2026-01-02T09:38:57.647+0000] {logging_mixin.py:188} INFO - Schema discovery successful for json_logs_to_bronze
+[2026-01-02T09:38:57.683+0000] {dynamic_airbyte_dag.py:220} INFO - Connection created/found: json_logs_to_bronze
+[2026-01-02T09:38:57.683+0000] {dynamic_airbyte_dag.py:193} INFO - Processing source: api_external_data
+[2026-01-02T09:38:57.683+0000] {logging_mixin.py:188} INFO - Checking for existing source: api_external_data
+[2026-01-02T09:38:57.684+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-02T09:38:57.709+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-02T09:38:57.709+0000] {logging_mixin.py:188} INFO - Found 4 sources: ['mysql_sales', 'postgres_analytics', 'csv_finance', 'json_logs']
+[2026-01-02T09:38:57.709+0000] {logging_mixin.py:188} INFO - Creating new source: api_external_data
+[2026-01-02T09:38:57.725+0000] {logging_mixin.py:188} INFO - Source creation response: 200 - {"sourceDefinitionId":"a4617b39-3c14-44cd-a2eb-6e720f269235","sourceId":"cc4d6e01-31fb-4a82-8e19-56eb99d12f02","workspaceId":"9d8c6b20-215f-4c7e-a0fd-b82955e621f4","connectionConfiguration":{"url":"https://jsonplaceholder.typicode.com/posts","api_name":"JSONPlaceholder"},"name":"api_external_data","sourceName":"Public Apis","icon":"https://connectors.airbyte.com/files/metadata/airbyte/source-public-apis/latest/icon.svg","isVersionOverrideApplied":false,"isEntitled":true,"supportState":"supported","createdAt":1767346737,"connectionJobStatuses":{}}
+[2026-01-02T09:39:24.746+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"563c8b38-7376-4045-b4a9-c4ff534d400a","name":"postgres_analytics_to_bronze","sourceId":"16e90257-7726-4bf6-8c61-1bbf07d3b7bf","destinationId":"ba165fc2-af04-4cc6-b079-9aed649
+[2026-01-02T09:39:24.758+0000] {logging_mixin.py:188} INFO - Schema discovery successful for api_external_data_to_bronze
+[2026-01-02T09:39:24.808+0000] {dynamic_airbyte_dag.py:220} INFO - Connection created/found: api_external_data_to_bronze
+[2026-01-02T09:39:24.822+0000] {dynamic_airbyte_dag.py:241} INFO - ✅ Successfully processed 5 sources
+[2026-01-02T09:39:24.822+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-01-02T09:39:24.826+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=setup_airbyte_resources, execution_date=20250102T180000, start_date=20260102T093842, end_date=20260102T093924
+[2026-01-02T09:39:24.851+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-02T09:39:24.863+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

@@ -130,15 +130,26 @@ def substitute_env_vars(text):
 
 def load_config():
     """Load and parse pipeline configuration"""
-    config_path = "/opt/airflow/dags/pipeline-config.yaml"
+    # Try updated config first, fallback to original
+    config_paths = [
+        "/opt/airflow/dags/pipeline-config-updated.yaml",
+        "/opt/airflow/dags/pipeline-config.yaml"
+    ]
     
-    with open(config_path, 'r') as f:
-        config_text = f.read()
+    for config_path in config_paths:
+        try:
+            with open(config_path, 'r') as f:
+                config_text = f.read()
+            
+            # Substitute environment variables
+            config_text = substitute_env_vars(config_text)
+            
+            print(f"✅ Loaded config from: {config_path}")
+            return yaml.safe_load(config_text)
+        except FileNotFoundError:
+            continue
     
-    # Substitute environment variables
-    config_text = substitute_env_vars(config_text)
-    
-    return yaml.safe_load(config_text)
+    raise FileNotFoundError("No configuration file found")
 
 
 def setup_airbyte_resources(**context):
@@ -156,13 +167,13 @@ def setup_airbyte_resources(**context):
         current_date = datetime.now().strftime(bronze_config['date_format'])
         
         dest_config = {
-            "s3_endpoint": "http://host.docker.internal:9000",  # Fixed endpoint for host access
+            "s3_endpoint": "http://host.docker.internal:9000",
             "s3_bucket_name": config['destinations'][0]['config']['s3_bucket_name'],
-            "s3_bucket_path": "bronze",  # Base path from template
+            "s3_bucket_path": "bronze",
             "s3_bucket_region": config['destinations'][0]['config'].get('s3_bucket_region', 'us-east-1'),
             "access_key_id": config['destinations'][0]['config']['access_key_id'],
             "secret_access_key": config['destinations'][0]['config']['secret_access_key'],
-            "file_name_pattern": f"{{source_type}}/{current_date}/{{table}}.{bronze_config['format']}",  # Use bronze_layer template
+            "file_name_pattern": "{stream_name}.parquet",
             "format": {
                 "format_type": bronze_config['format'].title(),
                 "compression": bronze_config['compression'].upper()
@@ -200,13 +211,27 @@ def setup_airbyte_resources(**context):
                 except Exception as e:
                     logger.warning(f"Could not track schema changes for {source_name}: {e}")
                 
-                # Create connection (idempotent)
+                # Create connection (idempotent) with retry logic
                 connection_name = f"{source_name}_to_bronze"
-                connection_id = client.create_connection(source_id, destination_id, connection_name)
-                logger.info(f"Connection created/found: {connection_name}")
+                max_retries = 3
+                for attempt in range(max_retries):
+                    try:
+                        connection_id = client.create_connection(source_id, destination_id, connection_name, source['config'])
+                        logger.info(f"Connection created/found: {connection_name}")
+                        break
+                    except Exception as conn_error:
+                        if attempt < max_retries - 1:
+                            logger.warning(f"Connection attempt {attempt + 1} failed for {source_name}, retrying...")
+                            import time
+                            time.sleep(5)  # Wait 5 seconds before retry
+                        else:
+                            logger.warning(f"Failed to create connection for {source_name} after {max_retries} attempts: {str(conn_error)[:200]}...")
+                            print(f"❌ Connection error for {source_name}: {str(conn_error)}")
+                            # Continue processing other sources even if connection fails
                 
             except Exception as e:
-                logger.warning(f"Skipping source {source_name}: {str(e)}")
+                logger.warning(f"Skipping source {source_name}: {str(e)[:200]}...")  # Truncate long errors
+                print(f"❌ Full error for {source_name}: {str(e)}")  # Full error in logs
                 continue
         
         # Store results in XCom
@@ -225,22 +250,26 @@ def setup_airbyte_resources(**context):
 def prepare_source_config(source):
     """Prepare source configuration for Airbyte API - completely dynamic"""
     config = source['config'].copy()
+    source_type = source['type']
     
     # Apply universal transformations for containerized environments
     if 'host' in config and config['host'] not in ['host.docker.internal', 'localhost']:
         # Replace any host with docker internal for Airbyte container access
         config['host'] = "host.docker.internal"
     
-    # Standardize SSL mode format if present
-    if 'ssl_mode' in config and isinstance(config['ssl_mode'], str):
-        config['ssl_mode'] = {"mode": config['ssl_mode']}
+    # MongoDB specific configuration - ensure database_config is properly structured
+    if source_type == 'mongodb':
+        # MongoDB config is already properly structured in YAML
+        # Just ensure connection string uses docker internal host
+        if 'database_config' in config:
+            db_config = config['database_config']
+            if 'connection_string' in db_config:
+                # Replace localhost with docker internal host
+                conn_str = db_config['connection_string']
+                if 'localhost' in conn_str:
+                    db_config['connection_string'] = conn_str.replace('localhost', 'host.docker.internal')
     
-    # Set default group_id for streaming sources if not present
-    if 'bootstrap_servers' in config:  # Kafka-like sources
-        config.setdefault('group_id', 'airbyte-group')
-        config.setdefault('auto_offset_reset', 'latest')
-    
-    # Return the configuration as-is with minimal universal adjustments
+    # Return the prepared config
     return config
 
 
@@ -259,7 +288,7 @@ dag = DAG(
     'dynamic_airbyte_pipeline',
     default_args=default_args,
     description='Dynamic Airbyte source and connection management',
-    schedule_interval=None,  # Manual trigger
+    schedule=None,  # Manual trigger
     catchup=False,
     tags=['airbyte', 'ingestion', 'dynamic']
 )

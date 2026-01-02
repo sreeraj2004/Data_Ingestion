@@ -1,0 +1,33 @@
+[2026-01-02T09:36:09.742+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T09:35:42.904854+00:00 [queued]>
+[2026-01-02T09:36:09.745+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T09:35:42.904854+00:00 [queued]>
+[2026-01-02T09:36:09.746+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T09:36:09.750+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): trigger_syncs> on 2026-01-02 09:35:42.904854+00:00
+[2026-01-02T09:36:09.752+0000] {standard_task_runner.py:60} INFO - Started process 511 to run task
+[2026-01-02T09:36:09.753+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'trigger_syncs', 'manual__2026-01-02T09:35:42.904854+00:00', '--job-id', '90', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmpj1aat9zw']
+[2026-01-02T09:36:09.754+0000] {standard_task_runner.py:88} INFO - Job 90: Subtask trigger_syncs
+[2026-01-02T09:36:09.772+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T09:35:42.904854+00:00 [running]> on host bc9496b6f5ca
+[2026-01-02T09:36:09.800+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='trigger_syncs' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T09:35:42.904854+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T09:35:42.904854+00:00'
+[2026-01-02T09:36:09.801+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-02T09:36:09.811+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"563c8b38-7376-4045-b4a9-c4ff534d400a","name":"postgres_analytics_to_bronze","sourceId":"16e90257-7726-4bf6-8c61-1bbf07d3b7bf","destinationId":"ba165fc2-af04-4cc6-b079-9aed649
+[2026-01-02T09:36:09.811+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (563c8b38-7376-4045-b4a9-c4ff534d400a)
+[2026-01-02T09:36:09.812+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 563c8b38-7376-4045-b4a9-c4ff534d400a
+[2026-01-02T09:36:10.057+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":268,"status":"running","jobType":"sync","startTime":"2026-01-02T09:36:09Z","connectionId":"563c8b38-7376-4045-b4a9-c4ff534d400a","duration":"PT0S"}
+[2026-01-02T09:36:10.057+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T09:36:10.057+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: csv_finance_to_bronze (0f6b839f-83c4-41b4-acbd-7e57bf9dadc1)
+[2026-01-02T09:36:10.057+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 0f6b839f-83c4-41b4-acbd-7e57bf9dadc1
+[2026-01-02T09:36:10.197+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":269,"status":"running","jobType":"sync","startTime":"2026-01-02T09:36:10Z","connectionId":"0f6b839f-83c4-41b4-acbd-7e57bf9dadc1","duration":"PT0S"}
+[2026-01-02T09:36:10.197+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for csv_finance_to_bronze
+[2026-01-02T09:36:10.197+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (655563df-b572-4118-afef-2cdcbd5eb666)
+[2026-01-02T09:36:10.198+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 655563df-b572-4118-afef-2cdcbd5eb666
+[2026-01-02T09:36:10.226+0000] {logging_mixin.py:188} INFO - Sync trigger response: 409 - {"status":409,"type":"https://reference.airbyte.com/reference/errors#try-again-later","title":"try-again-later","detail":"Please try again later.","documentationUrl":null,"data":{"message":"A sync is already running for: 655563df-b572-4118-afef-2cdcbd5eb666"}}
+[2026-01-02T09:36:10.226+0000] {logging_mixin.py:188} INFO - ⚠️ Sync already running for 655563df-b572-4118-afef-2cdcbd5eb666 - skipping
+[2026-01-02T09:36:10.227+0000] {logging_mixin.py:188} INFO - ✅ Sync already running for mysql_sales_to_bronze
+[2026-01-02T09:36:10.227+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: json_logs_to_bronze (ae46e6e4-43aa-4a11-bc0d-6d715fc8609e)
+[2026-01-02T09:36:10.227+0000] {logging_mixin.py:188} INFO - Triggering sync for connection ae46e6e4-43aa-4a11-bc0d-6d715fc8609e
+[2026-01-02T09:36:10.408+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":270,"status":"running","jobType":"sync","startTime":"2026-01-02T09:36:10Z","connectionId":"ae46e6e4-43aa-4a11-bc0d-6d715fc8609e","duration":"PT0S"}
+[2026-01-02T09:36:10.408+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for json_logs_to_bronze
+[2026-01-02T09:36:10.408+0000] {logging_mixin.py:188} INFO - ✅ Successfully processed 4 connections
+[2026-01-02T09:36:10.408+0000] {python.py:201} INFO - Done. Returned value was: [{'connection_id': '563c8b38-7376-4045-b4a9-c4ff534d400a', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 268, 'status': 'triggered'}, {'connection_id': '0f6b839f-83c4-41b4-acbd-7e57bf9dadc1', 'connection_name': 'csv_finance_to_bronze', 'job_id': 269, 'status': 'triggered'}, {'connection_id': '655563df-b572-4118-afef-2cdcbd5eb666', 'connection_name': 'mysql_sales_to_bronze', 'status': 'already_running'}, {'connection_id': 'ae46e6e4-43aa-4a11-bc0d-6d715fc8609e', 'connection_name': 'json_logs_to_bronze', 'job_id': 270, 'status': 'triggered'}]
+[2026-01-02T09:36:10.417+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=trigger_syncs, execution_date=20260102T093542, start_date=20260102T093609, end_date=20260102T093610
+[2026-01-02T09:36:10.427+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-02T09:36:10.434+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

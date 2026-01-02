@@ -74,6 +74,26 @@ bronze_layer:
   write_mode: overwrite  # partition, full, append
   enable_schema_validation: true
 
+load_strategies:
+  full_load:
+    sync_mode: "full_refresh"
+    destination_sync_mode: "overwrite"
+    description: "Complete table reload on every sync"
+    use_cases: ["small tables", "reference data", "daily snapshots"]
+  
+  incremental_append:
+    sync_mode: "incremental"
+    destination_sync_mode: "append"
+    description: "Append new records based on cursor field"
+    use_cases: ["log tables", "event streams", "audit trails"]
+  
+  incremental_dedup:
+    sync_mode: "incremental"
+    destination_sync_mode: "append_dedup"
+    description: "Append new records and deduplicate based on primary key"
+    use_cases: ["transactional tables", "user profiles", "product catalogs"]
+    requires: ["primary_key", "cursor_field"]
+
 sources:
   # MySQL Source
   - name: mysql_sales
@@ -89,19 +109,19 @@ sources:
       username: ${MYSQL_USER}
       password: ${MYSQL_PASSWORD}
       ssl_mode: ${MYSQL_SSL_MODE:disabled}
+      replication_method: "CDC"  # CDC for incremental, STANDARD for full
       tables:
         - name: orders
-          incremental_column: updated_at
-          cursor_type: timestamp
-          primary_key: order_id
+          sync_mode: incremental
+          cursor_field: updated_at
+          primary_key: ["order_id"]
         - name: customers
-          incremental_column: modified_date
-          cursor_type: timestamp
-          primary_key: customer_id
+          sync_mode: incremental
+          cursor_field: modified_date
+          primary_key: ["customer_id"]
         - name: products
-          incremental_column: last_update
-          cursor_type: timestamp
-          primary_key: product_id
+          sync_mode: full_refresh  # Force full load for this table
+          primary_key: ["product_id"]
       connection_timeout: 30
       read_timeout: 300
 
@@ -120,44 +140,38 @@ sources:
       password: ${POSTGRES_PASSWORD}
       schema: public
       ssl_mode: ${POSTGRES_SSL_MODE:prefer}
+      replication_method: "Standard"  # Standard for incremental, XMIN for full
       tables:
         - name: employees
-          incremental_column: updated_at
-          cursor_type: timestamp
-          primary_key: employee_id
+          sync_mode: incremental
+          cursor_field: updated_at
+          primary_key: ["employee_id"]
         - name: departments
-          incremental_column: modified_at
-          cursor_type: timestamp
-          primary_key: dept_id
-      replication_method: STANDARD
+          sync_mode: incremental
+          cursor_field: modified_at
+          primary_key: ["dept_id"]
 
   # MongoDB Source
   - name: mongodb_events
-    enabled: true
+    enabled: false  # Disabled for now
     type: mongodb
     load_mode: incremental
     sync_frequency: "0 */5 * * * ?"
     priority: medium
     config:
-      host: ${MONGODB_HOST}
-      port: ${MONGODB_PORT:27017}
-      database: ${MONGODB_DATABASE:events}
-      username: ${MONGODB_USER}
-      password: ${MONGODB_PASSWORD}
-      auth_source: ${MONGODB_AUTH_SOURCE:admin}
-      replica_set: ${MONGODB_REPLICA_SET:}
-      collections:
-        - name: user_events
-          incremental_field: timestamp
-          cursor_type: timestamp
-        - name: system_logs
-          incremental_field: created_at
-          cursor_type: timestamp
+      database_config:
+        cluster_type: "SELF_MANAGED_REPLICA_SET"
+        connection_string: "mongodb://host.docker.internal:27017/"
+        databases:
+          - ${MONGODB_DATABASE:events}
+        username: ${MONGODB_USER}
+        password: ${MONGODB_PASSWORD}
+        auth_source: ${MONGODB_AUTH_SOURCE:admin}
       connection_timeout: 30
 
   # Kafka Source (Example - disabled by default)
   - name: kafka_events
-    enabled: true  # Re-enabled with correct connector ID
+    enabled: false  # Disabled for now
     type: kafka
     load_mode: incremental
     sync_frequency: "0 */5 * * * ?"  # Every 3 hours
@@ -199,32 +213,22 @@ sources:
     sync_frequency: "0 */5 * * * ?"
     priority: low
     config:
-      url: "https://raw.githubusercontent.com/sample/data/logs.jsonl"
-      format: "jsonl"
-      dataset_name: "application_logs"
+      url: "https://jsonplaceholder.typicode.com/users"
+      format: "json"
+      dataset_name: "user_data"
       provider:
         storage: "HTTPS"
 
-  # REST API Source
+  # REST API Source - Using Public APIs connector
   - name: api_external_data
     enabled: true
-    type: rest_api
-    load_mode: incremental
-    sync_frequency: "0 */5 * * * ?" # hourly
+    type: public_apis
+    load_mode: full
+    sync_frequency: "0 */5 * * * ?"
     priority: high
     config:
-      name: "JSONPlaceholder API"
-      base_url: "https://jsonplaceholder.typicode.com"
-      path: "/users"
-      request_options_provider:
-        request_options:
-          request_parameters: {}
-          request_headers: {}
-        authenticator:
-          type: "NoAuth"
-      schema_inference_options:
-        type: "InferenceType"
-        global_schema_inference: true
+      api_name: "JSONPlaceholder"
+      url: "https://jsonplaceholder.typicode.com/posts"
 
 destinations:
   - name: minio_bronze

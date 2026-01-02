@@ -1,0 +1,22 @@
+[2026-01-02T09:34:33.238+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs update_json_url_1767346452 [queued]>
+[2026-01-02T09:34:33.244+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs update_json_url_1767346452 [queued]>
+[2026-01-02T09:34:33.244+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T09:34:33.251+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): trigger_syncs> on 2025-01-02 17:00:00+00:00
+[2026-01-02T09:34:33.253+0000] {standard_task_runner.py:60} INFO - Started process 487 to run task
+[2026-01-02T09:34:33.254+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'trigger_syncs', 'update_json_url_1767346452', '--job-id', '88', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmpauj97xk5']
+[2026-01-02T09:34:33.255+0000] {standard_task_runner.py:88} INFO - Job 88: Subtask trigger_syncs
+[2026-01-02T09:34:33.275+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.trigger_syncs update_json_url_1767346452 [running]> on host bc9496b6f5ca
+[2026-01-02T09:34:33.316+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='trigger_syncs' AIRFLOW_CTX_EXECUTION_DATE='2025-01-02T17:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='update_json_url_1767346452'
+[2026-01-02T09:34:33.316+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-02T09:34:33.328+0000] {logging_mixin.py:188} INFO - List connections response: 503 - <html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+[2026-01-02T09:34:33.328+0000] {logging_mixin.py:188} INFO - ⚠️ No connections found to sync
+[2026-01-02T09:34:33.329+0000] {python.py:201} INFO - Done. Returned value was: []
+[2026-01-02T09:34:33.337+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=trigger_syncs, execution_date=20250102T170000, start_date=20260102T093433, end_date=20260102T093433
+[2026-01-02T09:34:33.351+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-02T09:34:33.359+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
