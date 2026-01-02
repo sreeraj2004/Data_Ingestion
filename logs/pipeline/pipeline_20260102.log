@@ -439,3 +439,36 @@
 2026-01-02 09:39:33,723 - pipeline - INFO - Processing source: api_external_data - trace_id:20260102_093933
 2026-01-02 09:39:33,801 - pipeline - INFO - Connection created/found: api_external_data_to_bronze - trace_id:20260102_093933
 2026-01-02 09:39:33,828 - pipeline - INFO - ✅ Successfully processed 5 sources - trace_id:20260102_093933
+2026-01-02 09:47:23,394 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_094723
+2026-01-02 09:47:23,408 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_094723
+2026-01-02 09:47:23,409 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_094723
+2026-01-02 09:47:23,440 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_094723
+2026-01-02 09:47:23,440 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_094723
+2026-01-02 09:47:23,470 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_094723
+2026-01-02 09:47:23,470 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_094723
+2026-01-02 09:47:23,501 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_094723
+2026-01-02 09:47:23,501 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_094723
+2026-01-02 09:47:23,528 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_094723
+2026-01-02 09:47:23,539 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_094723
+2026-01-02 09:50:37,029 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_095037
+2026-01-02 09:50:37,058 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_095037
+2026-01-02 09:50:37,058 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_095037
+2026-01-02 09:50:37,092 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_095037
+2026-01-02 09:50:37,092 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_095037
+2026-01-02 09:50:37,121 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_095037
+2026-01-02 09:50:37,121 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_095037
+2026-01-02 09:50:37,150 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_095037
+2026-01-02 09:50:37,150 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_095037
+2026-01-02 09:50:37,180 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_095037
+2026-01-02 09:50:37,192 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_095037
+2026-01-02 09:54:04,105 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_095404
+2026-01-02 09:54:04,124 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_095404
+2026-01-02 09:54:04,124 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_095404
+2026-01-02 09:54:04,152 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_095404
+2026-01-02 09:54:04,152 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_095404
+2026-01-02 09:54:04,183 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_095404
+2026-01-02 09:54:04,183 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_095404
+2026-01-02 09:54:04,214 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_095404
+2026-01-02 09:54:04,214 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_095404
+2026-01-02 09:54:04,253 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_095404
+2026-01-02 09:54:04,265 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_095404

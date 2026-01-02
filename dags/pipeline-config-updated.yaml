@@ -221,7 +221,7 @@ sources:
 
   # REST API Source - Using Public APIs connector
   - name: api_external_data
-    enabled: true
+    enabled: false  # Disabled due to network connectivity issues
     type: public_apis
     load_mode: full
     sync_frequency: "0 */5 * * * ?"
@@ -257,3 +257,11 @@ monitoring:
   alert_on_failure: true
   alert_on_schema_change: true
   alert_on_data_quality_issue: true
+  
+  # Real-time sync monitoring
+  realtime_monitoring:
+    enabled: true
+    poll_interval_seconds: 10
+    max_monitoring_duration_minutes: 30
+    show_progress_details: true
+    log_job_attempts: true

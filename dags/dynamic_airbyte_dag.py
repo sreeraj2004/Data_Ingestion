@@ -349,6 +349,79 @@ def trigger_syncs(**context):
     print(f"✅ Successfully processed {len(sync_results)} connections")
     return sync_results
 
+
+def monitor_syncs_realtime(**context):
+    """Real-time monitoring of sync jobs with live updates"""
+    config = load_config()
+    monitoring_config = config['monitoring']['realtime_monitoring']
+    
+    if not monitoring_config['enabled']:
+        print("⚠️ Real-time monitoring is disabled")
+        return
+    
+    client = AirbyteClient()
+    
+    # Get all active connections
+    connections = client.list_connections()
+    if isinstance(connections, dict):
+        connections = connections.get('data', [])
+    
+    if not connections:
+        print("⚠️ No connections found to monitor")
+        return
+    
+    print(f"🔄 Starting real-time monitoring for {len(connections)} connections")
+    
+    # Monitor each connection
+    results = []
+    for connection in connections:
+        connection_id = connection['connectionId']
+        connection_name = connection['name']
+        
+        print(f"\n🔹 Monitoring: {connection_name}")
+        print("=" * 60)
+        
+        try:
+            result = client.monitor_sync_realtime(
+                connection_id=connection_id,
+                connection_name=connection_name,
+                poll_interval=monitoring_config['poll_interval_seconds'],
+                max_duration=monitoring_config['max_monitoring_duration_minutes'] * 60
+            )
+            
+            result['connection_name'] = connection_name
+            results.append(result)
+            
+        except Exception as e:
+            print(f"❌ Error monitoring {connection_name}: {e}")
+            results.append({
+                'connection_name': connection_name,
+                'status': 'error',
+                'error': str(e)
+            })
+    
+    # Summary
+    print("\n" + "=" * 60)
+    print("📊 MONITORING SUMMARY")
+    print("=" * 60)
+    
+    for result in results:
+        name = result['connection_name']
+        status = result['status']
+        records = result.get('records_synced', 0)
+        duration = result.get('duration', 'N/A')
+        
+        status_emoji = {
+            'succeeded': '✅',
+            'failed': '❌',
+            'timeout': '⏰',
+            'error': '🚫'
+        }.get(status, '🔹')
+        
+        print(f"{status_emoji} {name}: {status.upper()} | {records:,} records | {duration}")
+    
+    return results
+
 # Tasks
 setup_task = PythonOperator(
     task_id='setup_airbyte_resources',
@@ -362,5 +435,11 @@ trigger_syncs_task = PythonOperator(
     dag=dag
 )
 
+monitor_realtime_task = PythonOperator(
+    task_id='monitor_syncs_realtime',
+    python_callable=monitor_syncs_realtime,
+    dag=dag
+)
+
 # Task dependencies
-setup_task >> trigger_syncs_task
+setup_task >> trigger_syncs_task >> monitor_realtime_task

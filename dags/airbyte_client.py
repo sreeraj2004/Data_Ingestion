@@ -305,6 +305,146 @@ class AirbyteClient:
             print(f"Error discovering schema: {e}")
         return None
     
+    def get_job_status(self, job_id: str) -> Optional[Dict[str, Any]]:
+        """Get detailed job status and logs"""
+        try:
+            response = requests.get(f"{self.public_base_url}/jobs/{job_id}", headers=self.headers)
+            if response.status_code == 200:
+                return response.json()
+            else:
+                print(f"Failed to get job status: {response.status_code}")
+        except Exception as e:
+            print(f"Error getting job status: {e}")
+        return None
+    
+    def get_job_logs(self, job_id: str) -> Optional[Dict[str, Any]]:
+        """Get job logs for real-time monitoring"""
+        try:
+            response = requests.get(f"{self.public_base_url}/jobs/{job_id}/logs", headers=self.headers)
+            if response.status_code == 200:
+                return response.json()
+            else:
+                print(f"Failed to get job logs: {response.status_code}")
+        except Exception as e:
+            print(f"Error getting job logs: {e}")
+        return None
+    
+    def monitor_sync_realtime(self, connection_id: str, connection_name: str = None, poll_interval: int = 10, max_duration: int = 1800) -> Dict[str, Any]:
+        """Monitor sync job in real-time with live updates"""
+        import time
+        from datetime import datetime, timedelta
+        
+        print(f"🔄 Starting real-time monitoring for connection: {connection_id}")
+        
+        # Try to trigger sync, but handle already running case
+        job_response = self.trigger_sync(connection_id)
+        job_id = None
+        
+        if job_response and job_response.get('status') == 'already_running':
+            # Find the running job for this connection
+            print(f"🔄 Sync already running, finding active job...")
+            job_id = self._find_running_job(connection_id)
+            if not job_id:
+                print(f"⚠️ Could not find running job for connection {connection_id}")
+                return {'status': 'failed', 'error': 'Could not find running job'}
+        elif job_response and 'jobId' in job_response:
+            job_id = job_response['jobId']
+        else:
+            return {'status': 'failed', 'error': 'Failed to trigger sync'}
+        
+        start_time = datetime.now()
+        end_time = start_time + timedelta(seconds=max_duration)
+        
+        print(f"📊 Monitoring Job ID: {job_id}")
+        print(f"⏰ Max monitoring duration: {max_duration//60} minutes")
+        print(f"🔄 Polling every {poll_interval} seconds")
+        print("" + "="*50)
+        
+        last_status = None
+        records_synced = 0
+        
+        while datetime.now() < end_time:
+            job_status = self.get_job_status(job_id)
+            
+            if job_status:
+                current_status = job_status.get('status', 'unknown')
+                
+                # Show status changes
+                if current_status != last_status:
+                    timestamp = datetime.now().strftime('%H:%M:%S')
+                    print(f"[{timestamp}] 📈 Status: {current_status.upper()}")
+                    last_status = current_status
+                
+                # Show progress details
+                if 'job' in job_status:
+                    job_info = job_status['job']
+                    
+                    # Extract sync stats
+                    if 'syncStats' in job_info:
+                        stats = job_info['syncStats']
+                        new_records = stats.get('recordsCommitted', 0)
+                        
+                        if new_records != records_synced:
+                            records_synced = new_records
+                            timestamp = datetime.now().strftime('%H:%M:%S')
+                            print(f"[{timestamp}] 📊 Records synced: {records_synced:,}")
+                    
+                    # Show stream progress
+                    if 'streams' in job_info:
+                        for stream in job_info['streams']:
+                            stream_name = stream.get('streamName', 'unknown')
+                            stream_status = stream.get('status', 'unknown')
+                            records = stream.get('recordsCommitted', 0)
+                            
+                            if records > 0:
+                                timestamp = datetime.now().strftime('%H:%M:%S')
+                                print(f"[{timestamp}] 🔹 {stream_name}: {records:,} records ({stream_status})")
+                
+                # Check if job completed
+                if current_status in ['succeeded', 'failed', 'cancelled']:
+                    timestamp = datetime.now().strftime('%H:%M:%S')
+                    duration = datetime.now() - start_time
+                    conn_info = f"{connection_name} ({connection_id})" if connection_name else connection_id
+                    
+                    if current_status == 'succeeded':
+                        print(f"[{timestamp}] ✅ {conn_info} Sync completed successfully!")
+                        print(f"📊 Total records synced: {records_synced:,}")
+                        print(f"⏱️ Duration: {duration}")
+                    else:
+                        print(f"[{timestamp}] ❌ {conn_info} Sync {current_status}")
+                    
+                    return {
+                        'status': current_status,
+                        'job_id': job_id,
+                        'records_synced': records_synced,
+                        'duration': str(duration)
+                    }
+            
+            time.sleep(poll_interval)
+        
+        print(f"⏰ Monitoring timeout reached ({max_duration//60} minutes)")
+        return {
+            'status': 'timeout',
+            'job_id': job_id,
+            'records_synced': records_synced,
+            'duration': str(datetime.now() - start_time)
+        }
+    
+    def _find_running_job(self, connection_id: str) -> Optional[str]:
+        """Find the currently running job for a connection"""
+        try:
+            # List recent jobs for the connection
+            response = requests.get(f"{self.public_base_url}/jobs?connectionId={connection_id}&limit=10", headers=self.headers)
+            if response.status_code == 200:
+                jobs = response.json().get('data', [])
+                # Find the most recent running job
+                for job in jobs:
+                    if job.get('status') in ['running', 'pending']:
+                        return job.get('jobId')
+        except Exception as e:
+            print(f"Error finding running job: {e}")
+        return None
+    
     def trigger_sync(self, connection_id: str) -> Optional[Dict[str, Any]]:
         """Trigger a sync for a connection using public API"""
         payload = {
