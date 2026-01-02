@@ -1,0 +1,24 @@
+[2026-01-02T06:51:40.318+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T06:51:39.044978+00:00 [queued]>
+[2026-01-02T06:51:40.322+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T06:51:39.044978+00:00 [queued]>
+[2026-01-02T06:51:40.322+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T06:51:40.328+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): trigger_syncs> on 2026-01-02 06:51:39.044978+00:00
+[2026-01-02T06:51:40.330+0000] {standard_task_runner.py:60} INFO - Started process 208 to run task
+[2026-01-02T06:51:40.331+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'trigger_syncs', 'manual__2026-01-02T06:51:39.044978+00:00', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmprspmtepg']
+[2026-01-02T06:51:40.333+0000] {standard_task_runner.py:88} INFO - Job 15: Subtask trigger_syncs
+[2026-01-02T06:51:40.352+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T06:51:39.044978+00:00 [running]> on host 36b7d482dd0b
+[2026-01-02T06:51:40.384+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='trigger_syncs' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T06:51:39.044978+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T06:51:39.044978+00:00'
+[2026-01-02T06:51:40.384+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-02T06:51:40.394+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"5fca4603-3657-480a-b09a-c42b9888648b","name":"mysql_sales_to_bronze","sourceId":"6ae77a5a-d9ca-4e9c-83c1-efae7f5e2437","destinationId":"21f14db4-4eab-438c-89b7-99f31d1498ed",
+[2026-01-02T06:51:40.394+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (5fca4603-3657-480a-b09a-c42b9888648b)
+[2026-01-02T06:51:40.394+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 5fca4603-3657-480a-b09a-c42b9888648b
+[2026-01-02T06:51:40.568+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":178,"status":"running","jobType":"sync","startTime":"2026-01-02T06:51:40Z","connectionId":"5fca4603-3657-480a-b09a-c42b9888648b","duration":"PT0S"}
+[2026-01-02T06:51:40.568+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T06:51:40.568+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (87b70ac5-c881-4618-8fa2-2599529684ad)
+[2026-01-02T06:51:40.569+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 87b70ac5-c881-4618-8fa2-2599529684ad
+[2026-01-02T06:51:40.668+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":179,"status":"running","jobType":"sync","startTime":"2026-01-02T06:51:40Z","connectionId":"87b70ac5-c881-4618-8fa2-2599529684ad","duration":"PT0S"}
+[2026-01-02T06:51:40.668+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T06:51:40.669+0000] {logging_mixin.py:188} INFO - ✅ Successfully processed 2 connections
+[2026-01-02T06:51:40.669+0000] {python.py:201} INFO - Done. Returned value was: [{'connection_id': '5fca4603-3657-480a-b09a-c42b9888648b', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 178, 'status': 'triggered'}, {'connection_id': '87b70ac5-c881-4618-8fa2-2599529684ad', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 179, 'status': 'triggered'}]
+[2026-01-02T06:51:40.677+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=trigger_syncs, execution_date=20260102T065139, start_date=20260102T065140, end_date=20260102T065140
+[2026-01-02T06:51:40.715+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-02T06:51:40.722+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

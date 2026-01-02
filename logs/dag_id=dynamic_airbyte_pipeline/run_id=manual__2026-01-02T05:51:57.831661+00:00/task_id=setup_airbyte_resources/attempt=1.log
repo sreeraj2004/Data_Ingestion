@@ -1,0 +1,45 @@
+[2026-01-02T05:51:58.848+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources manual__2026-01-02T05:51:57.831661+00:00 [queued]>
+[2026-01-02T05:51:58.851+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources manual__2026-01-02T05:51:57.831661+00:00 [queued]>
+[2026-01-02T05:51:58.852+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T05:51:58.856+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): setup_airbyte_resources> on 2026-01-02 05:51:57.831661+00:00
+[2026-01-02T05:51:58.858+0000] {standard_task_runner.py:60} INFO - Started process 183 to run task
+[2026-01-02T05:51:58.860+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'setup_airbyte_resources', 'manual__2026-01-02T05:51:57.831661+00:00', '--job-id', '41', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmp2bdqvb1a']
+[2026-01-02T05:51:58.861+0000] {standard_task_runner.py:88} INFO - Job 41: Subtask setup_airbyte_resources
+[2026-01-02T05:51:58.882+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources manual__2026-01-02T05:51:57.831661+00:00 [running]> on host c1b38e24a387
+[2026-01-02T05:51:58.917+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='setup_airbyte_resources' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T05:51:57.831661+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T05:51:57.831661+00:00'
+[2026-01-02T05:51:58.928+0000] {logging_mixin.py:188} INFO - Checking for existing destination: minio_bronze
+[2026-01-02T05:51:58.928+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/destinations?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-02T05:51:58.974+0000] {logging_mixin.py:188} INFO - List destinations response: 200
+[2026-01-02T05:51:58.975+0000] {logging_mixin.py:188} INFO - Found 12 destinations: ['minio_bronze', 'minio_bronze', 'minio_bronze', 'minio_bronze', 'minio_bronze', 'minio_bronze', 'minio_bronze', 'minio_bronze', 'minio_bronze', 'minio_bronze', 'minio_bronze', 'minio_bronze']
+[2026-01-02T05:51:58.975+0000] {logging_mixin.py:188} INFO - Destination minio_bronze already exists with ID: bbaca36f-2a05-4a99-9242-665ea750f21d
+[2026-01-02T05:51:58.975+0000] {logging_mixin.py:188} INFO - Destination created/found: bbaca36f-2a05-4a99-9242-665ea750f21d
+[2026-01-02T05:51:58.975+0000] {logging_mixin.py:188} INFO - Processing source: mysql_sales
+[2026-01-02T05:51:58.976+0000] {logging_mixin.py:188} INFO - Checking for existing source: mysql_sales
+[2026-01-02T05:51:58.976+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-02T05:51:59.016+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-02T05:51:59.016+0000] {logging_mixin.py:188} INFO - Found 16 sources: ['mysql_sales', 'postgres_analytics', 'mysql_sales', 'postgres_analytics', 'mysql_sales', 'postgres_analytics', 'mysql_sales', 'postgres_analytics', 'postgres_analytics', 'postgres_analytics', 'mysql_sales', 'mysql_sales', 'mysql_sales', 'postgres_analytics', 'mysql_sales', 'postgres_analytics']
+[2026-01-02T05:51:59.017+0000] {logging_mixin.py:188} INFO - Source mysql_sales already exists with ID: aa21dbfd-356b-4de8-86d8-e8ae9b55f23f
+[2026-01-02T05:51:59.071+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"d10047e4-f76b-4d61-a51e-ea5073c75bc7","name":"mysql_sales_to_bronze","sourceId":"cf39d8d0-e2e1-42a0-9986-0b8a6e431746","destinationId":"4fc9f773-36d5-4d20-a016-daaec7775547",
+[2026-01-02T05:51:59.113+0000] {logging_mixin.py:188} INFO - Connection created/found: mysql_sales_to_bronze
+[2026-01-02T05:51:59.113+0000] {logging_mixin.py:188} INFO - Processing source: postgres_analytics
+[2026-01-02T05:51:59.113+0000] {logging_mixin.py:188} INFO - Checking for existing source: postgres_analytics
+[2026-01-02T05:51:59.114+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-02T05:51:59.167+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-02T05:51:59.167+0000] {logging_mixin.py:188} INFO - Found 16 sources: ['mysql_sales', 'postgres_analytics', 'mysql_sales', 'postgres_analytics', 'mysql_sales', 'postgres_analytics', 'mysql_sales', 'postgres_analytics', 'postgres_analytics', 'postgres_analytics', 'mysql_sales', 'mysql_sales', 'mysql_sales', 'postgres_analytics', 'mysql_sales', 'postgres_analytics']
+[2026-01-02T05:51:59.167+0000] {logging_mixin.py:188} INFO - Source postgres_analytics already exists with ID: cafa47bb-b879-4c08-b928-59b1019a9dd2
+[2026-01-02T05:51:59.175+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"d10047e4-f76b-4d61-a51e-ea5073c75bc7","name":"mysql_sales_to_bronze","sourceId":"cf39d8d0-e2e1-42a0-9986-0b8a6e431746","destinationId":"4fc9f773-36d5-4d20-a016-daaec7775547",
+[2026-01-02T05:51:59.208+0000] {logging_mixin.py:188} INFO - Connection created/found: postgres_analytics_to_bronze
+[2026-01-02T05:51:59.208+0000] {logging_mixin.py:188} INFO - Processing source: mongodb_events
+[2026-01-02T05:51:59.209+0000] {logging_mixin.py:188} INFO - Skipping unsupported source type: mongodb
+[2026-01-02T05:51:59.209+0000] {logging_mixin.py:188} INFO - Processing source: kafka_events
+[2026-01-02T05:51:59.209+0000] {logging_mixin.py:188} INFO - Skipping unsupported source type: kafka
+[2026-01-02T05:51:59.209+0000] {logging_mixin.py:188} INFO - Processing source: csv_finance
+[2026-01-02T05:51:59.210+0000] {logging_mixin.py:188} INFO - Skipping unsupported source type: csv
+[2026-01-02T05:51:59.210+0000] {logging_mixin.py:188} INFO - Processing source: json_logs
+[2026-01-02T05:51:59.210+0000] {logging_mixin.py:188} INFO - Skipping unsupported source type: json
+[2026-01-02T05:51:59.211+0000] {logging_mixin.py:188} INFO - Processing source: api_external_data
+[2026-01-02T05:51:59.211+0000] {logging_mixin.py:188} INFO - Skipping unsupported source type: rest_api
+[2026-01-02T05:51:59.222+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-01-02T05:51:59.226+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=setup_airbyte_resources, execution_date=20260102T055157, start_date=20260102T055158, end_date=20260102T055159
+[2026-01-02T05:51:59.247+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-02T05:51:59.257+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

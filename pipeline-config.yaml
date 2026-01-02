@@ -1,0 +1,255 @@
+# Dynamic Transformation Engine Configuration
+# All credentials MUST be environment variables
+# Supports: MySQL, PostgreSQL, MongoDB, CSV, JSON, REST API
+
+pipeline:
+  name: dynamic_ingestion_pipeline
+  run_mode: manual  # scheduled or manual
+  timezone: UTC
+  environment: production  # development, staging, production
+
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  validate_paths: true
+  log_to_file: true
+  log_dir: /opt/airflow/logs/pipeline
+  structured_logging: true
+  trace_id_enabled: true
+
+retry_policy:
+  max_retries: 3
+  backoff_seconds: 10
+  backoff_multiplier: 2  # exponential backoff
+  max_backoff_seconds: 300
+  retry_on_connection_error: true
+  retry_on_timeout: true
+
+airbyte:
+  host: ${AIRBYTE_HOST:localhost}
+  port: ${AIRBYTE_PORT:8000}
+  api_version: v1
+  timeout_seconds: 300
+  connection_timeout: 60
+  sync_mode_default: full_refresh  # incremental or full_refresh
+  workspace_id: ${AIRBYTE_WORKSPACE_ID:9d8c6b20-215f-4c7e-a0fd-b82955e621f4}  # MANDATORY workspace ID
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://minio:9000}
+  access_key: ${MINIO_ACCESS_KEY}
+  secret_key: ${MINIO_SECRET_KEY}
+  bucket: ${MINIO_BUCKET:bronze}
+  secure: ${MINIO_SECURE:false}
+  region: ${MINIO_REGION:us-east-1}
+  path_style_access: true
+  connection_timeout_seconds: 30
+  read_timeout_seconds: 60
+
+metadata_store:
+  type: postgresql  # postgresql or sqlite
+  host: ${METADATA_DB_HOST:localhost}
+  port: ${METADATA_DB_PORT:5432}
+  database: ${METADATA_DB_NAME:pipeline_metadata}
+  username: ${METADATA_DB_USER}
+  password: ${METADATA_DB_PASSWORD}
+  schema: public
+  pool_size: 5
+  max_overflow: 10
+
+schema_evolution:
+  enabled: true
+  strategy: auto_evolve  # auto_evolve, strict, ignore
+  on_new_column: add_nullable  # add_nullable, reject, ignore
+  on_removed_column: keep_null  # keep_null, remove, reject
+  on_datatype_change: cast_to_string  # cast_to_string, reject, keep_original
+  track_history: true
+  schema_diff_output: /opt/airflow/logs/schema_diffs
+  max_schema_versions: 100
+
+bronze_layer:
+  format: parquet  # parquet, csv, json
+  compression: snappy  # snappy, gzip, none
+  partition_strategy: daily  # daily, monthly, yearly, none
+  path_template: "bronze/{source_type}/{date}/{table}.parquet"
+  date_format: "%Y-%m-%d"
+  write_mode: overwrite  # partition, full, append
+  enable_schema_validation: true
+
+sources:
+  # MySQL Source
+  - name: mysql_sales
+    enabled: true
+    type: mysql
+    load_mode: incremental  # incremental or full
+    sync_frequency: "0 */5 * * * ?"  # cron expression
+    priority: high  # high, medium, low
+    config:
+      host: ${MYSQL_HOST}
+      port: ${MYSQL_PORT:3306}
+      database: ${MYSQL_DATABASE:sales}
+      username: ${MYSQL_USER}
+      password: ${MYSQL_PASSWORD}
+      ssl_mode: ${MYSQL_SSL_MODE:disabled}
+      tables:
+        - name: orders
+          incremental_column: updated_at
+          cursor_type: timestamp
+          primary_key: order_id
+        - name: customers
+          incremental_column: modified_date
+          cursor_type: timestamp
+          primary_key: customer_id
+        - name: products
+          incremental_column: last_update
+          cursor_type: timestamp
+          primary_key: product_id
+      connection_timeout: 30
+      read_timeout: 300
+
+  # PostgreSQL Source
+  - name: postgres_analytics
+    enabled: true
+    type: postgresql
+    load_mode: incremental
+    sync_frequency: "0 */5 * * * ?"
+    priority: high
+    config:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT:5432}
+      database: ${POSTGRES_DATABASE:analytics}
+      username: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      schema: public
+      ssl_mode: ${POSTGRES_SSL_MODE:prefer}
+      tables:
+        - name: employees
+          incremental_column: updated_at
+          cursor_type: timestamp
+          primary_key: employee_id
+        - name: departments
+          incremental_column: modified_at
+          cursor_type: timestamp
+          primary_key: dept_id
+      replication_method: STANDARD
+
+  # MongoDB Source
+  - name: mongodb_events
+    enabled: true
+    type: mongodb
+    load_mode: incremental
+    sync_frequency: "0 */5 * * * ?"
+    priority: medium
+    config:
+      host: ${MONGODB_HOST}
+      port: ${MONGODB_PORT:27017}
+      database: ${MONGODB_DATABASE:events}
+      username: ${MONGODB_USER}
+      password: ${MONGODB_PASSWORD}
+      auth_source: ${MONGODB_AUTH_SOURCE:admin}
+      replica_set: ${MONGODB_REPLICA_SET:}
+      collections:
+        - name: user_events
+          incremental_field: timestamp
+          cursor_type: timestamp
+        - name: system_logs
+          incremental_field: created_at
+          cursor_type: timestamp
+      connection_timeout: 30
+
+  # Kafka Source (Example - disabled by default)
+  - name: kafka_events
+    enabled: true  # Re-enabled with correct connector ID
+    type: kafka
+    load_mode: incremental
+    sync_frequency: "0 */5 * * * ?"  # Every 3 hours
+    priority: high
+    config:
+      bootstrap_servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+      security_protocol: ${KAFKA_SECURITY_PROTOCOL:PLAINTEXT}
+      topics:
+        - name: user_activity
+          group_id: airbyte-group
+          start_offset: latest
+          include_key: false
+        - name: system_events
+          group_id: airbyte-group
+          start_offset: latest
+          include_key: true
+      connection_timeout: 30
+      read_timeout: 60
+
+  # CSV Source
+  - name: csv_finance
+    enabled: true
+    type: csv
+    load_mode: full
+    sync_frequency: "0 */5 * * * ?"  # daily at midnight
+    priority: medium
+    config:
+      url: "https://raw.githubusercontent.com/sample/data/expenses.csv"
+      format: "csv"
+      dataset_name: "finance_data"
+      provider:
+        storage: "HTTPS"
+
+  # JSON Source
+  - name: json_logs
+    enabled: true
+    type: json
+    load_mode: full
+    sync_frequency: "0 */5 * * * ?"
+    priority: low
+    config:
+      url: "https://raw.githubusercontent.com/sample/data/logs.jsonl"
+      format: "jsonl"
+      dataset_name: "application_logs"
+      provider:
+        storage: "HTTPS"
+
+  # REST API Source
+  - name: api_external_data
+    enabled: true
+    type: rest_api
+    load_mode: incremental
+    sync_frequency: "0 */5 * * * ?" # hourly
+    priority: high
+    config:
+      name: "JSONPlaceholder API"
+      base_url: "https://jsonplaceholder.typicode.com"
+      path: "/users"
+      request_options_provider:
+        request_options:
+          request_parameters: {}
+          request_headers: {}
+        authenticator:
+          type: "NoAuth"
+      schema_inference_options:
+        type: "InferenceType"
+        global_schema_inference: true
+
+destinations:
+  - name: minio_bronze
+    type: s3
+    enabled: true
+    format: parquet
+    path_template: "{source_type}/{date}/{table}.parquet"
+    config:
+      s3_endpoint: ${MINIO_ENDPOINT:http://minio:9000}
+      access_key_id: ${MINIO_ACCESS_KEY}
+      secret_access_key: ${MINIO_SECRET_KEY}
+      s3_bucket_name: bronze  # FIXED: Hardcode bucket name, not env var
+      # Let Airbyte S3 connector v0.5.1 use default naming
+      s3_bucket_path: ""
+      s3_bucket_region: us-east-1
+      # Don't specify file_name_pattern - use Airbyte defaults
+      format_type: parquet
+      compression: SNAPPY
+
+monitoring:
+  enabled: true
+  metrics_enabled: true
+  alerts_enabled: true
+  slack_webhook: ${SLACK_WEBHOOK_URL:}
+  email_alerts: ${ALERT_EMAIL:}
+  alert_on_failure: true
+  alert_on_schema_change: true
+  alert_on_data_quality_issue: true

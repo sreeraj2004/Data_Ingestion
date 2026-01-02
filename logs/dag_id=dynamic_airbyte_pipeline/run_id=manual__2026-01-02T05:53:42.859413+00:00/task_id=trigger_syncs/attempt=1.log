@@ -1,0 +1,87 @@
+[2026-01-02T05:53:44.504+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T05:53:42.859413+00:00 [queued]>
+[2026-01-02T05:53:44.507+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T05:53:42.859413+00:00 [queued]>
+[2026-01-02T05:53:44.507+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T05:53:44.512+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): trigger_syncs> on 2026-01-02 05:53:42.859413+00:00
+[2026-01-02T05:53:44.513+0000] {standard_task_runner.py:60} INFO - Started process 209 to run task
+[2026-01-02T05:53:44.515+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'trigger_syncs', 'manual__2026-01-02T05:53:42.859413+00:00', '--job-id', '44', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmpuy8ccxk9']
+[2026-01-02T05:53:44.516+0000] {standard_task_runner.py:88} INFO - Job 44: Subtask trigger_syncs
+[2026-01-02T05:53:44.533+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T05:53:42.859413+00:00 [running]> on host c1b38e24a387
+[2026-01-02T05:53:44.561+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='trigger_syncs' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T05:53:42.859413+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T05:53:42.859413+00:00'
+[2026-01-02T05:53:44.570+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"d10047e4-f76b-4d61-a51e-ea5073c75bc7","name":"mysql_sales_to_bronze","sourceId":"cf39d8d0-e2e1-42a0-9986-0b8a6e431746","destinationId":"4fc9f773-36d5-4d20-a016-daaec7775547",
+[2026-01-02T05:53:44.571+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (d10047e4-f76b-4d61-a51e-ea5073c75bc7)
+[2026-01-02T05:53:44.571+0000] {logging_mixin.py:188} INFO - Triggering sync for connection d10047e4-f76b-4d61-a51e-ea5073c75bc7
+[2026-01-02T05:53:44.781+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":140,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:44Z","connectionId":"d10047e4-f76b-4d61-a51e-ea5073c75bc7","duration":"PT0S"}
+[2026-01-02T05:53:44.782+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T05:53:44.782+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (f6e75759-fe7f-4d64-8f5c-2acf147c18ba)
+[2026-01-02T05:53:44.782+0000] {logging_mixin.py:188} INFO - Triggering sync for connection f6e75759-fe7f-4d64-8f5c-2acf147c18ba
+[2026-01-02T05:53:44.908+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":141,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:44Z","connectionId":"f6e75759-fe7f-4d64-8f5c-2acf147c18ba","duration":"PT0S"}
+[2026-01-02T05:53:44.908+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T05:53:44.909+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (5946b5cc-75d0-48e1-a9e8-c0412e9853e4)
+[2026-01-02T05:53:44.909+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 5946b5cc-75d0-48e1-a9e8-c0412e9853e4
+[2026-01-02T05:53:45.115+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":142,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:44Z","connectionId":"5946b5cc-75d0-48e1-a9e8-c0412e9853e4","duration":"PT0S"}
+[2026-01-02T05:53:45.116+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T05:53:45.116+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (aa4bdf82-42e0-4798-8f63-998469ee8624)
+[2026-01-02T05:53:45.116+0000] {logging_mixin.py:188} INFO - Triggering sync for connection aa4bdf82-42e0-4798-8f63-998469ee8624
+[2026-01-02T05:53:45.211+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":143,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:45Z","connectionId":"aa4bdf82-42e0-4798-8f63-998469ee8624","duration":"PT0S"}
+[2026-01-02T05:53:45.212+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T05:53:45.212+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (19b4e625-b400-415a-80ff-8d67a1b7be4b)
+[2026-01-02T05:53:45.212+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 19b4e625-b400-415a-80ff-8d67a1b7be4b
+[2026-01-02T05:53:45.445+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":144,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:45Z","connectionId":"19b4e625-b400-415a-80ff-8d67a1b7be4b","duration":"PT0S"}
+[2026-01-02T05:53:45.445+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T05:53:45.445+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (c0dc3849-d74a-43c3-a526-4cf3ef9cc03c)
+[2026-01-02T05:53:45.446+0000] {logging_mixin.py:188} INFO - Triggering sync for connection c0dc3849-d74a-43c3-a526-4cf3ef9cc03c
+[2026-01-02T05:53:45.735+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":145,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:45Z","connectionId":"c0dc3849-d74a-43c3-a526-4cf3ef9cc03c","duration":"PT0S"}
+[2026-01-02T05:53:45.735+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T05:53:45.735+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (8f981f2e-1344-498c-9448-95bef8fa129a)
+[2026-01-02T05:53:45.735+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 8f981f2e-1344-498c-9448-95bef8fa129a
+[2026-01-02T05:53:46.236+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":146,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:45Z","connectionId":"8f981f2e-1344-498c-9448-95bef8fa129a","duration":"PT1S"}
+[2026-01-02T05:53:46.237+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T05:53:46.237+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (0329f041-261e-4416-b9a1-515e1664931b)
+[2026-01-02T05:53:46.237+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 0329f041-261e-4416-b9a1-515e1664931b
+[2026-01-02T05:53:46.843+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":147,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:46Z","connectionId":"0329f041-261e-4416-b9a1-515e1664931b","duration":"PT0S"}
+[2026-01-02T05:53:46.843+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T05:53:46.844+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (163c1145-3b27-4fb1-b23d-579387561475)
+[2026-01-02T05:53:46.844+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 163c1145-3b27-4fb1-b23d-579387561475
+[2026-01-02T05:53:47.109+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":148,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:46Z","connectionId":"163c1145-3b27-4fb1-b23d-579387561475","duration":"PT1S"}
+[2026-01-02T05:53:47.109+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T05:53:47.109+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (b38352b9-b318-448a-90b3-1d3ad0cf24ad)
+[2026-01-02T05:53:47.109+0000] {logging_mixin.py:188} INFO - Triggering sync for connection b38352b9-b318-448a-90b3-1d3ad0cf24ad
+[2026-01-02T05:53:47.509+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":149,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:47Z","connectionId":"b38352b9-b318-448a-90b3-1d3ad0cf24ad","duration":"PT0S"}
+[2026-01-02T05:53:47.511+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T05:53:47.511+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (0b9626f2-15be-457e-9896-b80bec7920bb)
+[2026-01-02T05:53:47.511+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 0b9626f2-15be-457e-9896-b80bec7920bb
+[2026-01-02T05:53:47.915+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":150,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:47Z","connectionId":"0b9626f2-15be-457e-9896-b80bec7920bb","duration":"PT0S"}
+[2026-01-02T05:53:47.921+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T05:53:47.922+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (0ab3b4cf-63f8-409f-9c4d-8f4334c68fd1)
+[2026-01-02T05:53:47.922+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 0ab3b4cf-63f8-409f-9c4d-8f4334c68fd1
+[2026-01-02T05:53:48.608+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":151,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:48Z","connectionId":"0ab3b4cf-63f8-409f-9c4d-8f4334c68fd1","duration":"PT0S"}
+[2026-01-02T05:53:48.610+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T05:53:48.610+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (c68be283-0042-4108-9ef4-a7f08e6557e7)
+[2026-01-02T05:53:48.611+0000] {logging_mixin.py:188} INFO - Triggering sync for connection c68be283-0042-4108-9ef4-a7f08e6557e7
+[2026-01-02T05:53:49.033+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":152,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:48Z","connectionId":"c68be283-0042-4108-9ef4-a7f08e6557e7","duration":"PT0S"}
+[2026-01-02T05:53:49.049+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T05:53:49.050+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (2a12ea7a-10da-4e17-a944-4ebb65286a79)
+[2026-01-02T05:53:49.050+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 2a12ea7a-10da-4e17-a944-4ebb65286a79
+[2026-01-02T05:53:49.549+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":153,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:49Z","connectionId":"2a12ea7a-10da-4e17-a944-4ebb65286a79","duration":"PT0S"}
+[2026-01-02T05:53:49.551+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T05:53:49.552+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (746c7aef-48c6-43b2-a806-ef2b6188f1fa)
+[2026-01-02T05:53:49.553+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 746c7aef-48c6-43b2-a806-ef2b6188f1fa
+[2026-01-02T05:53:50.181+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":154,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:49Z","connectionId":"746c7aef-48c6-43b2-a806-ef2b6188f1fa","duration":"PT0S"}
+[2026-01-02T05:53:50.182+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T05:53:50.182+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (f94f9b24-e38c-453f-9f0f-d953d357c887)
+[2026-01-02T05:53:50.183+0000] {logging_mixin.py:188} INFO - Triggering sync for connection f94f9b24-e38c-453f-9f0f-d953d357c887
+[2026-01-02T05:53:50.634+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":155,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:50Z","connectionId":"f94f9b24-e38c-453f-9f0f-d953d357c887","duration":"PT0S"}
+[2026-01-02T05:53:50.639+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T05:53:50.642+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (0a02b814-2d14-411a-a90a-5d08646f5e63)
+[2026-01-02T05:53:50.646+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 0a02b814-2d14-411a-a90a-5d08646f5e63
+[2026-01-02T05:53:51.140+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":156,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:50Z","connectionId":"0a02b814-2d14-411a-a90a-5d08646f5e63","duration":"PT1S"}
+[2026-01-02T05:53:51.141+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T05:53:51.142+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (136d5783-61f5-47dc-abe7-ae3748bba9a0)
+[2026-01-02T05:53:51.142+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 136d5783-61f5-47dc-abe7-ae3748bba9a0
+[2026-01-02T05:53:52.267+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":157,"status":"running","jobType":"sync","startTime":"2026-01-02T05:53:51Z","connectionId":"136d5783-61f5-47dc-abe7-ae3748bba9a0","duration":"PT0S"}
+[2026-01-02T05:53:52.270+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T05:53:52.270+0000] {logging_mixin.py:188} INFO - ✅ Successfully triggered 18 syncs
+[2026-01-02T05:53:52.272+0000] {python.py:201} INFO - Done. Returned value was: [{'connection_id': 'd10047e4-f76b-4d61-a51e-ea5073c75bc7', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 140, 'status': 'triggered'}, {'connection_id': 'f6e75759-fe7f-4d64-8f5c-2acf147c18ba', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 141, 'status': 'triggered'}, {'connection_id': '5946b5cc-75d0-48e1-a9e8-c0412e9853e4', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 142, 'status': 'triggered'}, {'connection_id': 'aa4bdf82-42e0-4798-8f63-998469ee8624', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 143, 'status': 'triggered'}, {'connection_id': '19b4e625-b400-415a-80ff-8d67a1b7be4b', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 144, 'status': 'triggered'}, {'connection_id': 'c0dc3849-d74a-43c3-a526-4cf3ef9cc03c', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 145, 'status': 'triggered'}, {'connection_id': '8f981f2e-1344-498c-9448-95bef8fa129a', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 146, 'status': 'triggered'}, {'connection_id': '0329f041-261e-4416-b9a1-515e1664931b', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 147, 'status': 'triggered'}, {'connection_id': '163c1145-3b27-4fb1-b23d-579387561475', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 148, 'status': 'triggered'}, {'connection_id': 'b38352b9-b318-448a-90b3-1d3ad0cf24ad', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 149, 'status': 'triggered'}, {'connection_id': '0b9626f2-15be-457e-9896-b80bec7920bb', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 150, 'status': 'triggered'}, {'connection_id': '0ab3b4cf-63f8-409f-9c4d-8f4334c68fd1', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 151, 'status': 'triggered'}, {'connection_id': 'c68be283-0042-4108-9ef4-a7f08e6557e7', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 152, 'status': 'triggered'}, {'connection_id': '2a12ea7a-10da-4e17-a944-4ebb65286a79', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 153, 'status': 'triggered'}, {'connection_id': '746c7aef-48c6-43b2-a806-ef2b6188f1fa', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 154, 'status': 'triggered'}, {'connection_id': 'f94f9b24-e38c-453f-9f0f-d953d357c887', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 155, 'status': 'triggered'}, {'connection_id': '0a02b814-2d14-411a-a90a-5d08646f5e63', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 156, 'status': 'triggered'}, {'connection_id': '136d5783-61f5-47dc-abe7-ae3748bba9a0', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 157, 'status': 'triggered'}]
+[2026-01-02T05:53:52.491+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=trigger_syncs, execution_date=20260102T055342, start_date=20260102T055344, end_date=20260102T055352
+[2026-01-02T05:53:52.568+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-02T05:53:52.637+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

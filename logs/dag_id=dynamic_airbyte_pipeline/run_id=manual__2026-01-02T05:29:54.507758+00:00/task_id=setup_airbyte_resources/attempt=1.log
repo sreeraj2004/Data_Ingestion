@@ -1,0 +1,28 @@
+[2026-01-02T05:29:54.930+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources manual__2026-01-02T05:29:54.507758+00:00 [queued]>
+[2026-01-02T05:29:54.933+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources manual__2026-01-02T05:29:54.507758+00:00 [queued]>
+[2026-01-02T05:29:54.933+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T05:29:54.938+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): setup_airbyte_resources> on 2026-01-02 05:29:54.507758+00:00
+[2026-01-02T05:29:54.940+0000] {standard_task_runner.py:60} INFO - Started process 208 to run task
+[2026-01-02T05:29:54.942+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'setup_airbyte_resources', 'manual__2026-01-02T05:29:54.507758+00:00', '--job-id', '11', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmpsor_y8lh']
+[2026-01-02T05:29:54.943+0000] {standard_task_runner.py:88} INFO - Job 11: Subtask setup_airbyte_resources
+[2026-01-02T05:29:54.961+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources manual__2026-01-02T05:29:54.507758+00:00 [running]> on host 5e8848ba67cd
+[2026-01-02T05:29:54.988+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='setup_airbyte_resources' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T05:29:54.507758+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T05:29:54.507758+00:00'
+[2026-01-02T05:29:55.022+0000] {logging_mixin.py:188} INFO - Response status: 200
+[2026-01-02T05:29:55.022+0000] {logging_mixin.py:188} INFO - Response: {"destinationDefinitionId":"4816b78f-1489-44c1-9060-4b19d5fa9362","destinationId":"018c8883-f891-40b5-9fb5-b624b6e64221","workspaceId":"9d8c6b20-215f-4c7e-a0fd-b82955e621f4","connectionConfiguration":{"format":{"format_type":"Parquet"},"s3_endpoint":"http://minio:9000","access_key_id":"**********","s3_bucket_name":"bronze","s3_bucket_path":"data","s3_bucket_region":"us-east-1","secret_access_key":"**********"},"name":"minio_bronze","destinationName":"S3","icon":"https://connectors.airbyte.com/files/metadata/airbyte/destination-s3/latest/icon.svg","isVersionOverrideApplied":false,"isEntitled":true,"supportState":"supported","createdAt":1767331795,"connectionJobStatuses":{}}
+[2026-01-02T05:29:55.022+0000] {logging_mixin.py:188} INFO - Destination created/found: 018c8883-f891-40b5-9fb5-b624b6e64221
+[2026-01-02T05:29:55.022+0000] {logging_mixin.py:188} INFO - Creating new source: mysql_sales
+[2026-01-02T05:29:55.023+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/dynamic_airbyte_dag.py", line 84, in setup_airbyte_resources
+    source_id = client.create_source(source_name, source['type'], source_config)
+AttributeError: 'AirbyteClient' object has no attribute 'create_source'
+[2026-01-02T05:29:55.026+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=dynamic_airbyte_pipeline, task_id=setup_airbyte_resources, execution_date=20260102T052954, start_date=20260102T052954, end_date=20260102T052955
+[2026-01-02T05:29:55.031+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 11 for task setup_airbyte_resources ('AirbyteClient' object has no attribute 'create_source'; 208)
+[2026-01-02T05:29:55.040+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-01-02T05:29:55.047+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
