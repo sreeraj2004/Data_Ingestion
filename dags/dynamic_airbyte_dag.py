@@ -179,7 +179,8 @@ def setup_airbyte_resources(**context):
                 "compression": bronze_config['compression'].upper()
             }
         }
-        destination_id = client.create_destination("minio_bronze", dest_config)
+        # Create single destination with dynamic path format
+        destination_id = client.create_destination("minio_bronze", dest_config, "bronze")
         logger.info(f"Destination created/found: {destination_id}")
         
         # Process each enabled source
@@ -190,7 +191,8 @@ def setup_airbyte_resources(**context):
                 continue
                 
             source_name = source['name']
-            logger.info(f"Processing source: {source_name}")
+            source_type = source['type']
+            logger.info(f"Processing source: {source_name} (type: {source_type})")
             
             # Process all source types dynamically - no hardcoding
             try:
@@ -216,7 +218,7 @@ def setup_airbyte_resources(**context):
                 max_retries = 3
                 for attempt in range(max_retries):
                     try:
-                        connection_id = client.create_connection(source_id, destination_id, connection_name, source['config'])
+                        connection_id = client.create_connection(source_id, destination_id, connection_name, source['config'], source_type)
                         logger.info(f"Connection created/found: {connection_name}")
                         break
                     except Exception as conn_error:
@@ -350,6 +352,66 @@ def trigger_syncs(**context):
     return sync_results
 
 
+def fix_sync_modes(**context):
+    """Fix sync mode display issues by recreating connections"""
+    config = load_config()
+    client = AirbyteClient()
+    
+    print("🔧 Fixing sync mode display issues...")
+    
+    # Get connections that need fixing
+    connections = client.list_connections()
+    if isinstance(connections, dict):
+        connections = connections.get('data', [])
+    
+    fixed_connections = []
+    
+    for connection in connections:
+        connection_id = connection['connectionId']
+        connection_name = connection['name']
+        
+        # Find matching source config
+        source_config = None
+        for source in config['sources']:
+            if source['enabled'] and f"{source['name']}_to_bronze" == connection_name:
+                source_config = source
+                break
+        
+        if not source_config:
+            continue
+            
+        print(f"🔄 Recreating connection: {connection_name}")
+        
+        try:
+            # Delete existing connection
+            client.delete_connection(connection_id)
+            print(f"  ✅ Deleted old connection")
+            
+            # Get source and destination IDs
+            source_id = connection['sourceId']
+            destination_id = connection['destinationId']
+            
+            # Recreate with proper sync modes
+            new_connection_id = client.create_connection(
+                source_id, destination_id, connection_name, 
+                source_config['config'], source_config['type']
+            )
+            
+            fixed_connections.append({
+                'name': connection_name,
+                'old_id': connection_id,
+                'new_id': new_connection_id
+            })
+            
+            print(f"  ✅ Recreated with ID: {new_connection_id}")
+            
+        except Exception as e:
+            print(f"  ❌ Failed to recreate {connection_name}: {e}")
+    
+    print(f"\n✅ Fixed {len(fixed_connections)} connections")
+    return fixed_connections
+
+
 def monitor_syncs_realtime(**context):
     """Real-time monitoring of sync jobs with live updates"""
     config = load_config()
@@ -429,6 +491,12 @@ setup_task = PythonOperator(
     dag=dag
 )
 
+fix_sync_modes_task = PythonOperator(
+    task_id='fix_sync_modes',
+    python_callable=fix_sync_modes,
+    dag=dag
+)
+
 trigger_syncs_task = PythonOperator(
     task_id='trigger_syncs',
     python_callable=trigger_syncs,
@@ -442,4 +510,4 @@ monitor_realtime_task = PythonOperator(
 )
 
 # Task dependencies
-setup_task >> trigger_syncs_task >> monitor_realtime_task
+setup_task >> fix_sync_modes_task >> trigger_syncs_task >> monitor_realtime_task

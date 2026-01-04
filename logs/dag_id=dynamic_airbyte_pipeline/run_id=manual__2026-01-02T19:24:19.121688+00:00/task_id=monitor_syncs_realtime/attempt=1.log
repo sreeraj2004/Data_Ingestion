@@ -1,0 +1,35 @@
+[2026-01-02T19:24:21.636+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.monitor_syncs_realtime manual__2026-01-02T19:24:19.121688+00:00 [queued]>
+[2026-01-02T19:24:21.640+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.monitor_syncs_realtime manual__2026-01-02T19:24:19.121688+00:00 [queued]>
+[2026-01-02T19:24:21.640+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T19:24:21.646+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): monitor_syncs_realtime> on 2026-01-02 19:24:19.121688+00:00
+[2026-01-02T19:24:21.648+0000] {standard_task_runner.py:60} INFO - Started process 8425 to run task
+[2026-01-02T19:24:21.650+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'monitor_syncs_realtime', 'manual__2026-01-02T19:24:19.121688+00:00', '--job-id', '218', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmp55bky0t2']
+[2026-01-02T19:24:21.651+0000] {standard_task_runner.py:88} INFO - Job 218: Subtask monitor_syncs_realtime
+[2026-01-02T19:24:21.673+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.monitor_syncs_realtime manual__2026-01-02T19:24:19.121688+00:00 [running]> on host bc9496b6f5ca
+[2026-01-02T19:24:21.706+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='monitor_syncs_realtime' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T19:24:19.121688+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T19:24:19.121688+00:00'
+[2026-01-02T19:24:21.707+0000] {logging_mixin.py:188} INFO - ✅ Loaded config from: /opt/***/dags/pipeline-config-updated.yaml
+[2026-01-02T19:24:21.718+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-02T19:24:21.728+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"9d63d290-e70b-4160-ad1b-843ad3967c2f","name":"csv_finance_to_bronze","sourceId":"d8dc7c2f-8166-46c8-8ece-853d9357ab9e","destinationId":"0784cd82-d69a-4303-a06c-57383bb630a4",
+[2026-01-02T19:24:21.728+0000] {logging_mixin.py:188} INFO - 🔄 Starting real-time monitoring for 4 connections
+[2026-01-02T19:24:21.728+0000] {logging_mixin.py:188} INFO - 
+🔹 Monitoring: csv_finance_to_bronze
+[2026-01-02T19:24:21.728+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-01-02T19:24:21.729+0000] {logging_mixin.py:188} INFO - 🔄 Starting real-time monitoring for connection: 9d63d290-e70b-4160-ad1b-843ad3967c2f
+[2026-01-02T19:24:21.729+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 9d63d290-e70b-4160-ad1b-843ad3967c2f
+[2026-01-02T19:24:21.745+0000] {logging_mixin.py:188} INFO - Sync trigger response: 409 - {"status":409,"type":"https://reference.airbyte.com/reference/errors#try-again-later","title":"try-again-later","detail":"Please try again later.","documentationUrl":null,"data":{"message":"A sync is already running for: 9d63d290-e70b-4160-ad1b-843ad3967c2f"}}
+[2026-01-02T19:24:21.745+0000] {logging_mixin.py:188} INFO - ⚠️ Sync already running for 9d63d290-e70b-4160-ad1b-843ad3967c2f - skipping
+[2026-01-02T19:24:21.746+0000] {logging_mixin.py:188} INFO - 🔄 Sync already running, finding active job...
+[2026-01-02T19:24:21.755+0000] {logging_mixin.py:188} INFO - 📊 Monitoring Job ID: 483
+[2026-01-02T19:24:21.756+0000] {logging_mixin.py:188} INFO - ⏰ Max monitoring duration: 30 minutes
+[2026-01-02T19:24:21.756+0000] {logging_mixin.py:188} INFO - 🔄 Polling every 10 seconds
+[2026-01-02T19:24:21.756+0000] {logging_mixin.py:188} INFO - ==================================================
+[2026-01-02T19:24:21.763+0000] {logging_mixin.py:188} INFO - [19:24:21] 📈 Status: RUNNING
+[2026-01-02T19:24:31.778+0000] {local_task_job_runner.py:302} WARNING - State of this instance has been externally set to failed. Terminating instance.
+[2026-01-02T19:24:31.783+0000] {process_utils.py:131} INFO - Sending 15 to group 8425. PIDs of all processes in the group: [8425]
+[2026-01-02T19:24:31.784+0000] {process_utils.py:86} INFO - Sending the signal 15 to group 8425
+[2026-01-02T19:24:31.784+0000] {taskinstance.py:2450} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-01-02T19:24:31.786+0000] {logging_mixin.py:188} INFO - Error getting job status: Task received SIGTERM signal
+[2026-01-02T19:25:31.811+0000] {process_utils.py:149} WARNING - process psutil.Process(pid=8425, name='airflow task ru', status='sleeping', started='19:24:21') did not respond to SIGTERM. Trying SIGKILL
+[2026-01-02T19:25:31.814+0000] {process_utils.py:86} INFO - Sending the signal 9 to group 8425
+[2026-01-02T19:25:31.817+0000] {process_utils.py:79} INFO - Process psutil.Process(pid=8425, name='airflow task ru', status='terminated', exitcode=<Negsignal.SIGKILL: -9>, started='19:24:21') (8425) terminated with exit code -9
+[2026-01-02T19:25:31.818+0000] {standard_task_runner.py:175} ERROR - Job 218 was killed before it finished (likely due to running out of memory)

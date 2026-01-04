@@ -108,19 +108,24 @@ sources:
       database: ${MYSQL_DATABASE:sales}
       username: ${MYSQL_USER}
       password: ${MYSQL_PASSWORD}
-      ssl_mode: ${MYSQL_SSL_MODE:disabled}
-      replication_method: "CDC"  # CDC for incremental, STANDARD for full
+      ssl_mode:
+        mode: "preferred"
+      replication_method:
+        method: "STANDARD"
       tables:
         - name: orders
           sync_mode: incremental
+          destination_sync_mode: append_dedup
           cursor_field: updated_at
           primary_key: ["order_id"]
         - name: customers
           sync_mode: incremental
+          destination_sync_mode: append_dedup
           cursor_field: modified_date
           primary_key: ["customer_id"]
         - name: products
-          sync_mode: full_refresh  # Force full load for this table
+          sync_mode: full_refresh
+          destination_sync_mode: overwrite
           primary_key: ["product_id"]
       connection_timeout: 30
       read_timeout: 300
@@ -139,15 +144,19 @@ sources:
       username: ${POSTGRES_USER}
       password: ${POSTGRES_PASSWORD}
       schema: public
-      ssl_mode: ${POSTGRES_SSL_MODE:prefer}
-      replication_method: "Standard"  # Standard for incremental, XMIN for full
+      ssl_mode:
+        mode: "prefer"
+      replication_method:
+        method: "Standard"
       tables:
         - name: employees
           sync_mode: incremental
+          destination_sync_mode: append_dedup
           cursor_field: updated_at
           primary_key: ["employee_id"]
         - name: departments
           sync_mode: incremental
+          destination_sync_mode: append_dedup
           cursor_field: modified_at
           primary_key: ["dept_id"]
 
@@ -155,7 +164,7 @@ sources:
   - name: mongodb_events
     enabled: false  # Disabled for now
     type: mongodb
-    load_mode: incremental
+    load_mode: full
     sync_frequency: "0 */5 * * * ?"
     priority: medium
     config:
@@ -173,7 +182,7 @@ sources:
   - name: kafka_events
     enabled: false  # Disabled for now
     type: kafka
-    load_mode: incremental
+    load_mode: full
     sync_frequency: "0 */5 * * * ?"  # Every 3 hours
     priority: high
     config:
@@ -235,17 +244,16 @@ destinations:
     type: s3
     enabled: true
     format: parquet
-    path_template: "{source_type}/{date}/{table}.parquet"
+    path_template: "{table}.parquet"
     config:
       s3_endpoint: ${MINIO_ENDPOINT:http://minio:9000}
       access_key_id: ${MINIO_ACCESS_KEY}
       secret_access_key: ${MINIO_SECRET_KEY}
-      s3_bucket_name: bronze  # FIXED: Hardcode bucket name, not env var
-      # Let Airbyte S3 connector v0.5.1 use default naming
+      s3_bucket_name: bronze
       s3_bucket_path: ""
       s3_bucket_region: us-east-1
-      # Don't specify file_name_pattern - use Airbyte defaults
-      format_type: parquet
+      s3_path_format: "${NAMESPACE}/${YEAR}_${MONTH}_${DAY}/${STREAM_NAME}"
+      format_type: Parquet
       compression: SNAPPY
 
 monitoring:

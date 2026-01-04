@@ -108,11 +108,13 @@ sources:
       database: ${MYSQL_DATABASE:sales}
       username: ${MYSQL_USER}
       password: ${MYSQL_PASSWORD}
-      ssl_mode: ${MYSQL_SSL_MODE:disabled}
-      replication_method: "CDC"  # CDC for incremental, STANDARD for full
+      ssl_mode:
+        mode: "preferred"
+      replication_method:
+        method: "STANDARD"
       tables:
         - name: orders
-          sync_mode: incremental
+          sync_mode: Incremental | Append
           cursor_field: updated_at
           primary_key: ["order_id"]
         - name: customers
@@ -143,7 +145,7 @@ sources:
       replication_method: "Standard"  # Standard for incremental, XMIN for full
       tables:
         - name: employees
-          sync_mode: incremental
+          sync_mode: Incremental | Append
           cursor_field: updated_at
           primary_key: ["employee_id"]
         - name: departments
@@ -155,7 +157,7 @@ sources:
   - name: mongodb_events
     enabled: false  # Disabled for now
     type: mongodb
-    load_mode: incremental
+    load_mode: Full refresh | Overwrite
     sync_frequency: "0 */5 * * * ?"
     priority: medium
     config:

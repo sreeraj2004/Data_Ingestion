@@ -103,7 +103,7 @@ class AirbyteClient:
             print(f"Error creating source {name}: {e}")
             raise
     
-    def create_destination(self, name: str, config: Dict[str, Any]) -> Optional[str]:
+    def create_destination(self, name: str, config: Dict[str, Any], source_type: str = "data") -> Optional[str]:
         """Create S3 destination connector using internal API (idempotent)"""
         # Check if destination already exists
         print(f"Checking for existing destination: {name}")
@@ -111,10 +111,43 @@ class AirbyteClient:
         for dest in existing_destinations:
             if dest.get("name") == name:
                 print(f"Destination {name} already exists with ID: {dest['destinationId']}")
+                
+                # Update existing destination with dynamic source type
+                print(f"🔄 Updating destination {name} with source type: {source_type}")
+                try:
+                    # Get current destination config
+                    response = requests.post(f"{self.internal_base_url}/destinations/get", 
+                                           json={"destinationId": dest['destinationId']})
+                    if response.status_code == 200:
+                        destination = response.json()
+                        current_config = destination.get('connectionConfiguration', {})
+                        
+                        # Update s3_path_format with dynamic source type
+                        current_config['s3_path_format'] = f"{source_type}/${{YEAR}}_${{MONTH}}_${{DAY}}/${{STREAM_NAME}}.parquet"
+                        
+                        # Update destination
+                        update_payload = {
+                            "destinationId": dest['destinationId'],
+                            "connectionConfiguration": current_config,
+                            "name": destination['name'],
+                            "destinationDefinitionId": destination['destinationDefinitionId']
+                        }
+                        
+                        update_response = requests.post(f"{self.internal_base_url}/destinations/update", json=update_payload)
+                        if update_response.status_code == 200:
+                            print(f"✅ Updated destination path format for {source_type}")
+                        else:
+                            print(f"⚠️ Failed to update destination: {update_response.status_code}")
+                except Exception as e:
+                    print(f"⚠️ Error updating destination: {e}")
+                
                 return dest["destinationId"]
         
-        print(f"Creating new destination: {name}")
+        print(f"Creating new destination: {name} for source type: {source_type}")
         s3_definition_id = "4816b78f-1489-44c1-9060-4b19d5fa9362"
+        
+        # Set dynamic source type in path format
+        config['s3_path_format'] = f"{source_type}/${{YEAR}}_${{MONTH}}_${{DAY}}/${{STREAM_NAME}}.parquet"
         
         payload = {
             "workspaceId": self.workspace_id,
@@ -135,7 +168,7 @@ class AirbyteClient:
             print(f"Error creating destination {name}: {e}")
             raise
     
-    def create_connection(self, source_id: str, destination_id: str, name: str, source_config: dict = None) -> Optional[str]:
+    def create_connection(self, source_id: str, destination_id: str, name: str, source_config: dict = None, source_type: str = "data") -> Optional[str]:
         """Create connection between source and destination using internal API (idempotent)"""
         # Check if connection already exists
         existing_connections = self.list_connections()
@@ -143,6 +176,60 @@ class AirbyteClient:
             if (conn.get("sourceId") == source_id and 
                 conn.get("destinationId") == destination_id):
                 print(f"Connection {name} already exists with ID: {conn['connectionId']}")
+                
+                # FORCE UPDATE: Always update the connection with our sync catalog logic
+                print(f"🔄 Updating connection {name} with new sync catalog configuration")
+                
+                # Get schema and configure sync catalog
+                try:
+                    schema_response = requests.post(f"{self.internal_base_url}/sources/discover_schema", 
+                                                  json={"sourceId": source_id}, timeout=30)
+                    
+                    if schema_response.status_code == 200:
+                        catalog = schema_response.json()["catalog"]
+                        print(f"Schema discovery successful for {name}")
+                    else:
+                        print(f"Schema discovery failed for {name}, using fallback")
+                        catalog = self._create_fallback_catalog(name)
+                        
+                except Exception as e:
+                    print(f"Schema discovery error for {name}: {e}, using fallback")
+                    catalog = self._create_fallback_catalog(name)
+                
+                # Configure streams with our logic
+                sync_catalog = self._configure_sync_catalog(catalog, source_config, name)
+                
+                # Update the connection
+                update_payload = {
+                    "connectionId": conn['connectionId'],
+                    "sourceId": source_id,
+                    "destinationId": destination_id,
+                    "name": name,
+                    "namespaceDefinition": "source",
+                    "status": "active",
+                    "syncCatalog": sync_catalog
+                }
+                
+                try:
+                    # Use the web_backend API for connection updates
+                    update_response = requests.post(f"{self.internal_base_url}/web_backend/connections/update", json=update_payload)
+                    if update_response.status_code == 200:
+                        print(f"✅ Connection {name} updated successfully with new sync modes")
+                        print(f"📊 Updated sync catalog: {len(sync_catalog['streams'])} streams configured")
+                    else:
+                        print(f"⚠️ Failed to update connection: {update_response.status_code} - {update_response.text}")
+                        # Try alternative API endpoint
+                        try:
+                            alt_response = requests.patch(f"{self.internal_base_url}/connections/{conn['connectionId']}", json={"syncCatalog": sync_catalog})
+                            if alt_response.status_code == 200:
+                                print(f"✅ Connection updated via alternative endpoint")
+                            else:
+                                print(f"⚠️ Alternative update also failed: {alt_response.status_code}")
+                        except Exception as alt_e:
+                            print(f"⚠️ Alternative update error: {alt_e}")
+                except Exception as e:
+                    print(f"⚠️ Error updating connection: {e}")
+                
                 return conn["connectionId"]
         
         # Try to get source schema first
@@ -163,7 +250,7 @@ class AirbyteClient:
             catalog = self._create_fallback_catalog(name)
         
         # Configure streams based on source configuration
-        sync_catalog = self._configure_sync_catalog(catalog, source_config)
+        sync_catalog = self._configure_sync_catalog(catalog, source_config, name)
         
         payload = {
             "sourceId": source_id,
@@ -184,12 +271,17 @@ class AirbyteClient:
             print(f"Error creating connection {name}: {e}")
             raise
     
-    def _configure_sync_catalog(self, catalog: dict, source_config: dict = None) -> dict:
+    def _configure_sync_catalog(self, catalog: dict, source_config: dict = None, source_name: str = None) -> dict:
         """Configure sync catalog based on source configuration and load modes"""
         streams = []
         
+        print(f"🔧 Configuring sync catalog with {len(catalog['streams'])} streams")
+        
         for stream in catalog["streams"]:
             stream_name = stream["stream"]["name"]
+            
+            # Check if this is the first sync for this source
+            is_first_sync = self._is_first_sync(source_name, stream_name)
             
             # Default sync configuration
             sync_mode = "full_refresh"
@@ -197,19 +289,42 @@ class AirbyteClient:
             cursor_field = []
             primary_key = []
             
+            print(f"📋 Processing stream: {stream_name} (first_sync: {is_first_sync})")
+            
             # Check if we have table-specific configuration
             if source_config and "tables" in source_config:
                 table_config = next((t for t in source_config["tables"] if t["name"] == stream_name), None)
                 if table_config:
-                    # Use table-specific sync mode
-                    if table_config.get("sync_mode") == "incremental":
+                    print(f"  📝 Found table config for {stream_name}: {table_config}")
+                    
+                    # Force full_refresh on first sync, then use configured mode
+                    if is_first_sync:
+                        sync_mode = "full_refresh"
+                        destination_sync_mode = "overwrite"
+                        print(f"  🎆 FIRST SYNC - forcing full_refresh mode")
+                    elif table_config.get("sync_mode") == "incremental":
                         sync_mode = "incremental"
                         destination_sync_mode = "append_dedup" if table_config.get("primary_key") else "append"
                         cursor_field = [table_config.get("cursor_field")] if table_config.get("cursor_field") else []
+                        print(f"  🔄 SUBSEQUENT SYNC - using incremental mode with cursor: {cursor_field}")
+                    else:
+                        print(f"  🔄 SUBSEQUENT SYNC - using full_refresh mode")
                     
                     # Set primary key if specified
                     if table_config.get("primary_key"):
                         primary_key = table_config["primary_key"] if isinstance(table_config["primary_key"], list) else [table_config["primary_key"]]
+                        print(f"  🔑 Primary key: {primary_key}")
+                else:
+                    print(f"  ⚠️ No table config found for {stream_name}, using defaults")
+            else:
+                # Check source-level load_mode for sources without table config
+                if source_config and not is_first_sync:
+                    source_load_mode = source_config.get('load_mode', 'full')
+                    if source_load_mode == 'incremental':
+                        sync_mode = "incremental"
+                        destination_sync_mode = "append"
+                        print(f"  🔄 Using source-level incremental mode")
+                print(f"  ⚠️ No source config provided, using defaults")
             
             stream_config = {
                 "stream": stream["stream"],
@@ -224,13 +339,29 @@ class AirbyteClient:
             if cursor_field:
                 stream_config["config"]["cursorField"] = cursor_field
             
-            # Add primary key for deduplication
+            # Add primary key for deduplication (correct format)
             if primary_key:
-                stream_config["config"]["primaryKey"] = [primary_key]
+                # Primary key should be an array of arrays for compound keys
+                if isinstance(primary_key, list) and len(primary_key) > 0:
+                    # If it's already a list of strings, wrap each in its own array
+                    if isinstance(primary_key[0], str):
+                        stream_config["config"]["primaryKey"] = [[key] for key in primary_key]
+                    else:
+                        stream_config["config"]["primaryKey"] = primary_key
+                else:
+                    stream_config["config"]["primaryKey"] = [[primary_key]]
             
+            print(f"  ✅ Final config: syncMode={sync_mode}, destMode={destination_sync_mode}")
             streams.append(stream_config)
         
+        print(f"🎯 Sync catalog configured with {len(streams)} streams")
         return {"streams": streams}
+    
+    def _is_first_sync(self, source_name: str, stream_name: str) -> bool:
+        """Check if this is the first sync for a source/stream combination"""
+        # For existing connections that are being recreated, always return False
+        # This ensures we use the configured sync modes from YAML
+        return False
     
     def _create_fallback_catalog(self, connection_name: str) -> dict:
         """Create a fallback catalog for file-based sources when schema discovery fails"""
@@ -444,6 +575,21 @@ class AirbyteClient:
         except Exception as e:
             print(f"Error finding running job: {e}")
         return None
+    
+    def delete_connection(self, connection_id: str) -> bool:
+        """Delete a connection using internal API"""
+        try:
+            payload = {"connectionId": connection_id}
+            response = requests.post(f"{self.internal_base_url}/connections/delete", json=payload)
+            print(f"Delete connection response: {response.status_code}")
+            if response.status_code == 200:
+                return True
+            else:
+                print(f"Failed to delete connection: {response.text}")
+                return False
+        except Exception as e:
+            print(f"Error deleting connection {connection_id}: {e}")
+            return False
     
     def trigger_sync(self, connection_id: str) -> Optional[Dict[str, Any]]:
         """Trigger a sync for a connection using public API"""

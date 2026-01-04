@@ -1,0 +1,100 @@
+[2026-01-04T10:46:10.284+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.fix_sync_modes manual__2026-01-04T10:46:08+00:00 [queued]>
+[2026-01-04T10:46:10.288+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.fix_sync_modes manual__2026-01-04T10:46:08+00:00 [queued]>
+[2026-01-04T10:46:10.289+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-04T10:46:10.295+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): fix_sync_modes> on 2026-01-04 10:46:08+00:00
+[2026-01-04T10:46:10.297+0000] {standard_task_runner.py:60} INFO - Started process 22319 to run task
+[2026-01-04T10:46:10.299+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'fix_sync_modes', 'manual__2026-01-04T10:46:08+00:00', '--job-id', '271', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmp0z6vzta9']
+[2026-01-04T10:46:10.300+0000] {standard_task_runner.py:88} INFO - Job 271: Subtask fix_sync_modes
+[2026-01-04T10:46:10.321+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.fix_sync_modes manual__2026-01-04T10:46:08+00:00 [running]> on host bc9496b6f5ca
+[2026-01-04T10:46:10.355+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='fix_sync_modes' AIRFLOW_CTX_EXECUTION_DATE='2026-01-04T10:46:08+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-04T10:46:08+00:00'
+[2026-01-04T10:46:10.356+0000] {logging_mixin.py:188} INFO - ✅ Loaded config from: /opt/***/dags/pipeline-config-updated.yaml
+[2026-01-04T10:46:10.368+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-04T10:46:10.368+0000] {logging_mixin.py:188} INFO - 🔧 Fixing sync mode display issues...
+[2026-01-04T10:46:10.378+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"1a69f265-5551-4f8d-a6ce-b9fb3bbfd554","name":"csv_finance_to_bronze","sourceId":"60f8ef19-6f0f-4903-b609-23b4f7a1b57a","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7",
+[2026-01-04T10:46:10.378+0000] {logging_mixin.py:188} INFO - 🔄 Recreating connection: csv_finance_to_bronze
+[2026-01-04T10:46:10.413+0000] {logging_mixin.py:188} INFO - Delete connection response: 204
+[2026-01-04T10:46:10.414+0000] {logging_mixin.py:188} INFO - Failed to delete connection: 
+[2026-01-04T10:46:10.414+0000] {logging_mixin.py:188} INFO -   ✅ Deleted old connection
+[2026-01-04T10:46:10.420+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"564419e4-a99b-4eef-9688-5dffecdaee08","name":"json_logs_to_bronze","sourceId":"bf15ce5a-eb31-48f7-98bf-1e5532d0e298","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7","w
+[2026-01-04T10:46:10.426+0000] {logging_mixin.py:188} INFO - Schema discovery successful for csv_finance_to_bronze
+[2026-01-04T10:46:10.427+0000] {logging_mixin.py:188} INFO - 🔧 Configuring sync catalog with 1 streams
+[2026-01-04T10:46:10.435+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"564419e4-a99b-4eef-9688-5dffecdaee08","name":"json_logs_to_bronze","sourceId":"bf15ce5a-eb31-48f7-98bf-1e5532d0e298","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7","w
+[2026-01-04T10:46:10.436+0000] {logging_mixin.py:188} INFO -   🎆 No previous successful syncs found for csv_finance_to_bronze - this is FIRST SYNC
+[2026-01-04T10:46:10.436+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: finance_data (first_sync: True)
+[2026-01-04T10:46:10.436+0000] {logging_mixin.py:188} INFO -   ⚠️ No source config provided, using defaults
+[2026-01-04T10:46:10.436+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T10:46:10.436+0000] {logging_mixin.py:188} INFO - 🎯 Sync catalog configured with 1 streams
+[2026-01-04T10:46:10.513+0000] {logging_mixin.py:188} INFO -   ✅ Recreated with ID: 1b35f23d-7b8c-45af-88bb-d71f0f4a544d
+[2026-01-04T10:46:10.513+0000] {logging_mixin.py:188} INFO - 🔄 Recreating connection: json_logs_to_bronze
+[2026-01-04T10:46:10.529+0000] {logging_mixin.py:188} INFO - Delete connection response: 204
+[2026-01-04T10:46:10.529+0000] {logging_mixin.py:188} INFO - Failed to delete connection: 
+[2026-01-04T10:46:10.530+0000] {logging_mixin.py:188} INFO -   ✅ Deleted old connection
+[2026-01-04T10:46:10.536+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"1b35f23d-7b8c-45af-88bb-d71f0f4a544d","name":"csv_finance_to_bronze","sourceId":"60f8ef19-6f0f-4903-b609-23b4f7a1b57a","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7",
+[2026-01-04T10:46:10.543+0000] {logging_mixin.py:188} INFO - Schema discovery successful for json_logs_to_bronze
+[2026-01-04T10:46:10.543+0000] {logging_mixin.py:188} INFO - 🔧 Configuring sync catalog with 1 streams
+[2026-01-04T10:46:10.549+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"1b35f23d-7b8c-45af-88bb-d71f0f4a544d","name":"csv_finance_to_bronze","sourceId":"60f8ef19-6f0f-4903-b609-23b4f7a1b57a","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7",
+[2026-01-04T10:46:10.549+0000] {logging_mixin.py:188} INFO -   🎆 No previous successful syncs found for json_logs_to_bronze - this is FIRST SYNC
+[2026-01-04T10:46:10.549+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: user_data (first_sync: True)
+[2026-01-04T10:46:10.550+0000] {logging_mixin.py:188} INFO -   ⚠️ No source config provided, using defaults
+[2026-01-04T10:46:10.550+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T10:46:10.550+0000] {logging_mixin.py:188} INFO - 🎯 Sync catalog configured with 1 streams
+[2026-01-04T10:46:10.589+0000] {logging_mixin.py:188} INFO -   ✅ Recreated with ID: 7e5e2b02-6914-438e-9e8c-2f3d4a456d5d
+[2026-01-04T10:46:10.589+0000] {logging_mixin.py:188} INFO - 🔄 Recreating connection: mysql_sales_to_bronze
+[2026-01-04T10:46:10.605+0000] {logging_mixin.py:188} INFO - Delete connection response: 204
+[2026-01-04T10:46:10.605+0000] {logging_mixin.py:188} INFO - Failed to delete connection: 
+[2026-01-04T10:46:10.605+0000] {logging_mixin.py:188} INFO -   ✅ Deleted old connection
+[2026-01-04T10:46:10.612+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"1b35f23d-7b8c-45af-88bb-d71f0f4a544d","name":"csv_finance_to_bronze","sourceId":"60f8ef19-6f0f-4903-b609-23b4f7a1b57a","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7",
+[2026-01-04T10:46:10.620+0000] {logging_mixin.py:188} INFO - Schema discovery successful for mysql_sales_to_bronze
+[2026-01-04T10:46:10.620+0000] {logging_mixin.py:188} INFO - 🔧 Configuring sync catalog with 3 streams
+[2026-01-04T10:46:10.629+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"1b35f23d-7b8c-45af-88bb-d71f0f4a544d","name":"csv_finance_to_bronze","sourceId":"60f8ef19-6f0f-4903-b609-23b4f7a1b57a","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7",
+[2026-01-04T10:46:10.629+0000] {logging_mixin.py:188} INFO -   🎆 No previous successful syncs found for mysql_sales_to_bronze - this is FIRST SYNC
+[2026-01-04T10:46:10.629+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: customers (first_sync: True)
+[2026-01-04T10:46:10.629+0000] {logging_mixin.py:188} INFO -   📝 Found table config for customers: {'name': 'customers', 'sync_mode': 'incremental', 'destination_sync_mode': 'append_dedup', 'cursor_field': 'modified_date', 'primary_key': ['customer_id']}
+[2026-01-04T10:46:10.630+0000] {logging_mixin.py:188} INFO -   🎆 FIRST SYNC - forcing full_refresh mode
+[2026-01-04T10:46:10.630+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['customer_id']
+[2026-01-04T10:46:10.630+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T10:46:10.638+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"7e5e2b02-6914-438e-9e8c-2f3d4a456d5d","name":"json_logs_to_bronze","sourceId":"bf15ce5a-eb31-48f7-98bf-1e5532d0e298","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7","w
+[2026-01-04T10:46:10.638+0000] {logging_mixin.py:188} INFO -   🎆 No previous successful syncs found for mysql_sales_to_bronze - this is FIRST SYNC
+[2026-01-04T10:46:10.638+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: orders (first_sync: True)
+[2026-01-04T10:46:10.638+0000] {logging_mixin.py:188} INFO -   📝 Found table config for orders: {'name': 'orders', 'sync_mode': 'incremental', 'destination_sync_mode': 'append_dedup', 'cursor_field': 'updated_at', 'primary_key': ['order_id']}
+[2026-01-04T10:46:10.639+0000] {logging_mixin.py:188} INFO -   🎆 FIRST SYNC - forcing full_refresh mode
+[2026-01-04T10:46:10.639+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['order_id']
+[2026-01-04T10:46:10.639+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T10:46:10.646+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"1b35f23d-7b8c-45af-88bb-d71f0f4a544d","name":"csv_finance_to_bronze","sourceId":"60f8ef19-6f0f-4903-b609-23b4f7a1b57a","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7",
+[2026-01-04T10:46:10.646+0000] {logging_mixin.py:188} INFO -   🎆 No previous successful syncs found for mysql_sales_to_bronze - this is FIRST SYNC
+[2026-01-04T10:46:10.646+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: products (first_sync: True)
+[2026-01-04T10:46:10.647+0000] {logging_mixin.py:188} INFO -   📝 Found table config for products: {'name': 'products', 'sync_mode': 'full_refresh', 'destination_sync_mode': 'overwrite', 'primary_key': ['product_id']}
+[2026-01-04T10:46:10.647+0000] {logging_mixin.py:188} INFO -   🎆 FIRST SYNC - forcing full_refresh mode
+[2026-01-04T10:46:10.647+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['product_id']
+[2026-01-04T10:46:10.647+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T10:46:10.647+0000] {logging_mixin.py:188} INFO - 🎯 Sync catalog configured with 3 streams
+[2026-01-04T10:46:10.708+0000] {logging_mixin.py:188} INFO -   ✅ Recreated with ID: a7847791-f62a-4410-a49f-328eb41744de
+[2026-01-04T10:46:10.708+0000] {logging_mixin.py:188} INFO - 🔄 Recreating connection: postgres_analytics_to_bronze
+[2026-01-04T10:46:10.722+0000] {logging_mixin.py:188} INFO - Delete connection response: 204
+[2026-01-04T10:46:10.722+0000] {logging_mixin.py:188} INFO - Failed to delete connection: 
+[2026-01-04T10:46:10.722+0000] {logging_mixin.py:188} INFO -   ✅ Deleted old connection
+[2026-01-04T10:46:10.729+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"1b35f23d-7b8c-45af-88bb-d71f0f4a544d","name":"csv_finance_to_bronze","sourceId":"60f8ef19-6f0f-4903-b609-23b4f7a1b57a","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7",
+[2026-01-04T10:46:10.735+0000] {logging_mixin.py:188} INFO - Schema discovery successful for postgres_analytics_to_bronze
+[2026-01-04T10:46:10.735+0000] {logging_mixin.py:188} INFO - 🔧 Configuring sync catalog with 2 streams
+[2026-01-04T10:46:10.741+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"1b35f23d-7b8c-45af-88bb-d71f0f4a544d","name":"csv_finance_to_bronze","sourceId":"60f8ef19-6f0f-4903-b609-23b4f7a1b57a","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7",
+[2026-01-04T10:46:10.741+0000] {logging_mixin.py:188} INFO -   🎆 No previous successful syncs found for postgres_analytics_to_bronze - this is FIRST SYNC
+[2026-01-04T10:46:10.741+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: departments (first_sync: True)
+[2026-01-04T10:46:10.742+0000] {logging_mixin.py:188} INFO -   📝 Found table config for departments: {'name': 'departments', 'sync_mode': 'incremental', 'destination_sync_mode': 'append_dedup', 'cursor_field': 'modified_at', 'primary_key': ['dept_id']}
+[2026-01-04T10:46:10.742+0000] {logging_mixin.py:188} INFO -   🎆 FIRST SYNC - forcing full_refresh mode
+[2026-01-04T10:46:10.742+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['dept_id']
+[2026-01-04T10:46:10.742+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T10:46:10.748+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"1b35f23d-7b8c-45af-88bb-d71f0f4a544d","name":"csv_finance_to_bronze","sourceId":"60f8ef19-6f0f-4903-b609-23b4f7a1b57a","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7",
+[2026-01-04T10:46:10.749+0000] {logging_mixin.py:188} INFO -   🎆 No previous successful syncs found for postgres_analytics_to_bronze - this is FIRST SYNC
+[2026-01-04T10:46:10.749+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: employees (first_sync: True)
+[2026-01-04T10:46:10.749+0000] {logging_mixin.py:188} INFO -   📝 Found table config for employees: {'name': 'employees', 'sync_mode': 'incremental', 'destination_sync_mode': 'append_dedup', 'cursor_field': 'updated_at', 'primary_key': ['employee_id']}
+[2026-01-04T10:46:10.749+0000] {logging_mixin.py:188} INFO -   🎆 FIRST SYNC - forcing full_refresh mode
+[2026-01-04T10:46:10.750+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['employee_id']
+[2026-01-04T10:46:10.750+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T10:46:10.750+0000] {logging_mixin.py:188} INFO - 🎯 Sync catalog configured with 2 streams
+[2026-01-04T10:46:10.812+0000] {logging_mixin.py:188} INFO -   ✅ Recreated with ID: 1fe4c667-bc76-408d-a83f-a015f3c5cb76
+[2026-01-04T10:46:10.813+0000] {logging_mixin.py:188} INFO - 
+✅ Fixed 4 connections
+[2026-01-04T10:46:10.813+0000] {python.py:201} INFO - Done. Returned value was: [{'name': 'csv_finance_to_bronze', 'old_id': '1a69f265-5551-4f8d-a6ce-b9fb3bbfd554', 'new_id': '1b35f23d-7b8c-45af-88bb-d71f0f4a544d'}, {'name': 'json_logs_to_bronze', 'old_id': '564419e4-a99b-4eef-9688-5dffecdaee08', 'new_id': '7e5e2b02-6914-438e-9e8c-2f3d4a456d5d'}, {'name': 'mysql_sales_to_bronze', 'old_id': '973a7759-3887-401b-995b-a6f41f7a613c', 'new_id': 'a7847791-f62a-4410-a49f-328eb41744de'}, {'name': 'postgres_analytics_to_bronze', 'old_id': 'e180f8fc-8203-4a5a-8f0d-629450afda8a', 'new_id': '1fe4c667-bc76-408d-a83f-a015f3c5cb76'}]
+[2026-01-04T10:46:10.822+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=fix_sync_modes, execution_date=20260104T104608, start_date=20260104T104610, end_date=20260104T104610
+[2026-01-04T10:46:10.848+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-04T10:46:10.862+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

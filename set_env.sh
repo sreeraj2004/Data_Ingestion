@@ -12,7 +12,7 @@ export MYSQL_HOST="localhost"
 export MYSQL_PORT="3306"
 export MYSQL_DATABASE="sales"
 export MYSQL_USER="root"
-export MYSQL_PASSWORD="password123"
+export MYSQL_PASSWORD="password"
 
 # PostgreSQL Configuration
 export POSTGRES_HOST="localhost"

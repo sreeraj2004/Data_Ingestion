@@ -1,0 +1,116 @@
+[2026-01-04T12:17:16.976+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources manual__2026-01-04T12:17:16+00:00 [queued]>
+[2026-01-04T12:17:16.979+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources manual__2026-01-04T12:17:16+00:00 [queued]>
+[2026-01-04T12:17:16.979+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-04T12:17:16.984+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): setup_airbyte_resources> on 2026-01-04 12:17:16+00:00
+[2026-01-04T12:17:16.986+0000] {standard_task_runner.py:60} INFO - Started process 23271 to run task
+[2026-01-04T12:17:16.988+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'setup_airbyte_resources', 'manual__2026-01-04T12:17:16+00:00', '--job-id', '291', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmplzptaqxq']
+[2026-01-04T12:17:16.989+0000] {standard_task_runner.py:88} INFO - Job 291: Subtask setup_airbyte_resources
+[2026-01-04T12:17:17.007+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.setup_airbyte_resources manual__2026-01-04T12:17:16+00:00 [running]> on host bc9496b6f5ca
+[2026-01-04T12:17:17.038+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='setup_airbyte_resources' AIRFLOW_CTX_EXECUTION_DATE='2026-01-04T12:17:16+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-04T12:17:16+00:00'
+[2026-01-04T12:17:17.039+0000] {logging_mixin.py:188} INFO - ✅ Loaded config from: /opt/***/dags/pipeline-config-updated.yaml
+[2026-01-04T12:17:17.052+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-04T12:17:17.052+0000] {dynamic_airbyte_dag.py:162} INFO - Starting Airbyte resource setup
+[2026-01-04T12:17:17.052+0000] {logging_mixin.py:188} INFO - Checking for existing destination: minio_bronze
+[2026-01-04T12:17:17.052+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/destinations?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-04T12:17:17.096+0000] {logging_mixin.py:188} INFO - List destinations response: 200
+[2026-01-04T12:17:17.096+0000] {logging_mixin.py:188} INFO - Found 1 destinations: ['minio_bronze']
+[2026-01-04T12:17:17.096+0000] {logging_mixin.py:188} INFO - Destination minio_bronze already exists with ID: 081225f8-570e-4f4f-85de-15b31249d4c7
+[2026-01-04T12:17:17.096+0000] {logging_mixin.py:188} INFO - 🔄 Updating destination minio_bronze with source type: bronze
+[2026-01-04T12:17:17.137+0000] {logging_mixin.py:188} INFO - ✅ Updated destination path format for bronze
+[2026-01-04T12:17:17.137+0000] {dynamic_airbyte_dag.py:184} INFO - Destination created/found: 081225f8-570e-4f4f-85de-15b31249d4c7
+[2026-01-04T12:17:17.137+0000] {dynamic_airbyte_dag.py:195} INFO - Processing source: mysql_sales (type: mysql)
+[2026-01-04T12:17:17.138+0000] {logging_mixin.py:188} INFO - Checking for existing source: mysql_sales
+[2026-01-04T12:17:17.138+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-04T12:17:17.161+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-04T12:17:17.162+0000] {logging_mixin.py:188} INFO - Found 4 sources: ['mysql_sales', 'postgres_analytics', 'csv_finance', 'json_logs']
+[2026-01-04T12:17:17.162+0000] {logging_mixin.py:188} INFO - Source mysql_sales already exists with ID: 565f814b-a0f5-4101-bca8-15ed183a6901
+[2026-01-04T12:17:17.197+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"ae534ed4-9d68-4512-846d-69bf4152a6e4","name":"json_logs_to_bronze","sourceId":"bf15ce5a-eb31-48f7-98bf-1e5532d0e298","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7","w
+[2026-01-04T12:17:17.198+0000] {logging_mixin.py:188} INFO - Connection mysql_sales_to_bronze already exists with ID: 1dd7f421-d4fb-4658-b580-8cac4e45dd93
+[2026-01-04T12:17:17.198+0000] {logging_mixin.py:188} INFO - 🔄 Updating connection mysql_sales_to_bronze with new sync catalog configuration
+[2026-01-04T12:17:17.206+0000] {logging_mixin.py:188} INFO - Schema discovery successful for mysql_sales_to_bronze
+[2026-01-04T12:17:17.206+0000] {logging_mixin.py:188} INFO - 🔧 Configuring sync catalog with 3 streams
+[2026-01-04T12:17:17.207+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: customers (first_sync: False)
+[2026-01-04T12:17:17.207+0000] {logging_mixin.py:188} INFO -   📝 Found table config for customers: {'name': 'customers', 'sync_mode': 'incremental', 'destination_sync_mode': 'append_dedup', 'cursor_field': 'modified_date', 'primary_key': ['customer_id']}
+[2026-01-04T12:17:17.207+0000] {logging_mixin.py:188} INFO -   🔄 SUBSEQUENT SYNC - using incremental mode with cursor: ['modified_date']
+[2026-01-04T12:17:17.207+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['customer_id']
+[2026-01-04T12:17:17.207+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=incremental, destMode=append_dedup
+[2026-01-04T12:17:17.207+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: orders (first_sync: False)
+[2026-01-04T12:17:17.207+0000] {logging_mixin.py:188} INFO -   📝 Found table config for orders: {'name': 'orders', 'sync_mode': 'incremental', 'destination_sync_mode': 'append_dedup', 'cursor_field': 'updated_at', 'primary_key': ['order_id']}
+[2026-01-04T12:17:17.207+0000] {logging_mixin.py:188} INFO -   🔄 SUBSEQUENT SYNC - using incremental mode with cursor: ['updated_at']
+[2026-01-04T12:17:17.208+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['order_id']
+[2026-01-04T12:17:17.208+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=incremental, destMode=append_dedup
+[2026-01-04T12:17:17.208+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: products (first_sync: False)
+[2026-01-04T12:17:17.208+0000] {logging_mixin.py:188} INFO -   📝 Found table config for products: {'name': 'products', 'sync_mode': 'full_refresh', 'destination_sync_mode': 'overwrite', 'primary_key': ['product_id']}
+[2026-01-04T12:17:17.208+0000] {logging_mixin.py:188} INFO -   🔄 SUBSEQUENT SYNC - using full_refresh mode
+[2026-01-04T12:17:17.208+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['product_id']
+[2026-01-04T12:17:17.208+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T12:17:17.208+0000] {logging_mixin.py:188} INFO - 🎯 Sync catalog configured with 3 streams
+[2026-01-04T12:17:17.311+0000] {logging_mixin.py:188} INFO - ✅ Connection mysql_sales_to_bronze updated successfully with new sync modes
+[2026-01-04T12:17:17.312+0000] {logging_mixin.py:188} INFO - 📊 Updated sync catalog: 3 streams configured
+[2026-01-04T12:17:17.312+0000] {dynamic_airbyte_dag.py:222} INFO - Connection created/found: mysql_sales_to_bronze
+[2026-01-04T12:17:17.312+0000] {dynamic_airbyte_dag.py:195} INFO - Processing source: postgres_analytics (type: postgresql)
+[2026-01-04T12:17:17.313+0000] {logging_mixin.py:188} INFO - Checking for existing source: postgres_analytics
+[2026-01-04T12:17:17.313+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-04T12:17:17.331+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-04T12:17:17.332+0000] {logging_mixin.py:188} INFO - Found 4 sources: ['mysql_sales', 'postgres_analytics', 'csv_finance', 'json_logs']
+[2026-01-04T12:17:17.332+0000] {logging_mixin.py:188} INFO - Source postgres_analytics already exists with ID: 6f5ccef1-9c68-40e5-a127-8b5d8f2cf28c
+[2026-01-04T12:17:17.346+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"ae534ed4-9d68-4512-846d-69bf4152a6e4","name":"json_logs_to_bronze","sourceId":"bf15ce5a-eb31-48f7-98bf-1e5532d0e298","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7","w
+[2026-01-04T12:17:17.347+0000] {logging_mixin.py:188} INFO - Connection postgres_analytics_to_bronze already exists with ID: 8acf032c-4cb4-441a-85ab-37bc79fa6cf5
+[2026-01-04T12:17:17.347+0000] {logging_mixin.py:188} INFO - 🔄 Updating connection postgres_analytics_to_bronze with new sync catalog configuration
+[2026-01-04T12:17:17.353+0000] {logging_mixin.py:188} INFO - Schema discovery successful for postgres_analytics_to_bronze
+[2026-01-04T12:17:17.354+0000] {logging_mixin.py:188} INFO - 🔧 Configuring sync catalog with 2 streams
+[2026-01-04T12:17:17.354+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: departments (first_sync: False)
+[2026-01-04T12:17:17.354+0000] {logging_mixin.py:188} INFO -   📝 Found table config for departments: {'name': 'departments', 'sync_mode': 'incremental', 'destination_sync_mode': 'append_dedup', 'cursor_field': 'modified_at', 'primary_key': ['dept_id']}
+[2026-01-04T12:17:17.354+0000] {logging_mixin.py:188} INFO -   🔄 SUBSEQUENT SYNC - using incremental mode with cursor: ['modified_at']
+[2026-01-04T12:17:17.354+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['dept_id']
+[2026-01-04T12:17:17.355+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=incremental, destMode=append_dedup
+[2026-01-04T12:17:17.355+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: employees (first_sync: False)
+[2026-01-04T12:17:17.355+0000] {logging_mixin.py:188} INFO -   📝 Found table config for employees: {'name': 'employees', 'sync_mode': 'incremental', 'destination_sync_mode': 'append_dedup', 'cursor_field': 'updated_at', 'primary_key': ['employee_id']}
+[2026-01-04T12:17:17.355+0000] {logging_mixin.py:188} INFO -   🔄 SUBSEQUENT SYNC - using incremental mode with cursor: ['updated_at']
+[2026-01-04T12:17:17.355+0000] {logging_mixin.py:188} INFO -   🔑 Primary key: ['employee_id']
+[2026-01-04T12:17:17.355+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=incremental, destMode=append_dedup
+[2026-01-04T12:17:17.355+0000] {logging_mixin.py:188} INFO - 🎯 Sync catalog configured with 2 streams
+[2026-01-04T12:17:17.417+0000] {logging_mixin.py:188} INFO - ✅ Connection postgres_analytics_to_bronze updated successfully with new sync modes
+[2026-01-04T12:17:17.417+0000] {logging_mixin.py:188} INFO - 📊 Updated sync catalog: 2 streams configured
+[2026-01-04T12:17:17.418+0000] {dynamic_airbyte_dag.py:222} INFO - Connection created/found: postgres_analytics_to_bronze
+[2026-01-04T12:17:17.418+0000] {dynamic_airbyte_dag.py:195} INFO - Processing source: csv_finance (type: csv)
+[2026-01-04T12:17:17.418+0000] {logging_mixin.py:188} INFO - Checking for existing source: csv_finance
+[2026-01-04T12:17:17.418+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-04T12:17:17.435+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-04T12:17:17.436+0000] {logging_mixin.py:188} INFO - Found 4 sources: ['mysql_sales', 'postgres_analytics', 'csv_finance', 'json_logs']
+[2026-01-04T12:17:17.436+0000] {logging_mixin.py:188} INFO - Source csv_finance already exists with ID: 60f8ef19-6f0f-4903-b609-23b4f7a1b57a
+[2026-01-04T12:17:17.449+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"ae534ed4-9d68-4512-846d-69bf4152a6e4","name":"json_logs_to_bronze","sourceId":"bf15ce5a-eb31-48f7-98bf-1e5532d0e298","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7","w
+[2026-01-04T12:17:17.449+0000] {logging_mixin.py:188} INFO - Connection csv_finance_to_bronze already exists with ID: 28b59ddc-8bf0-4606-9d8c-9483edba9bf1
+[2026-01-04T12:17:17.449+0000] {logging_mixin.py:188} INFO - 🔄 Updating connection csv_finance_to_bronze with new sync catalog configuration
+[2026-01-04T12:17:17.456+0000] {logging_mixin.py:188} INFO - Schema discovery successful for csv_finance_to_bronze
+[2026-01-04T12:17:17.456+0000] {logging_mixin.py:188} INFO - 🔧 Configuring sync catalog with 1 streams
+[2026-01-04T12:17:17.456+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: finance_data (first_sync: False)
+[2026-01-04T12:17:17.456+0000] {logging_mixin.py:188} INFO -   ⚠️ No source config provided, using defaults
+[2026-01-04T12:17:17.456+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T12:17:17.456+0000] {logging_mixin.py:188} INFO - 🎯 Sync catalog configured with 1 streams
+[2026-01-04T12:17:17.500+0000] {logging_mixin.py:188} INFO - ✅ Connection csv_finance_to_bronze updated successfully with new sync modes
+[2026-01-04T12:17:17.500+0000] {logging_mixin.py:188} INFO - 📊 Updated sync catalog: 1 streams configured
+[2026-01-04T12:17:17.501+0000] {dynamic_airbyte_dag.py:222} INFO - Connection created/found: csv_finance_to_bronze
+[2026-01-04T12:17:17.501+0000] {dynamic_airbyte_dag.py:195} INFO - Processing source: json_logs (type: json)
+[2026-01-04T12:17:17.501+0000] {logging_mixin.py:188} INFO - Checking for existing source: json_logs
+[2026-01-04T12:17:17.501+0000] {logging_mixin.py:188} INFO - Calling: http://host.docker.internal:8000/api/public/v1/sources?workspaceId=9d8c6b20-215f-4c7e-a0fd-b82955e621f4
+[2026-01-04T12:17:17.520+0000] {logging_mixin.py:188} INFO - List sources response: 200
+[2026-01-04T12:17:17.520+0000] {logging_mixin.py:188} INFO - Found 4 sources: ['mysql_sales', 'postgres_analytics', 'csv_finance', 'json_logs']
+[2026-01-04T12:17:17.520+0000] {logging_mixin.py:188} INFO - Source json_logs already exists with ID: bf15ce5a-eb31-48f7-98bf-1e5532d0e298
+[2026-01-04T12:17:17.533+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"ae534ed4-9d68-4512-846d-69bf4152a6e4","name":"json_logs_to_bronze","sourceId":"bf15ce5a-eb31-48f7-98bf-1e5532d0e298","destinationId":"081225f8-570e-4f4f-85de-15b31249d4c7","w
+[2026-01-04T12:17:17.533+0000] {logging_mixin.py:188} INFO - Connection json_logs_to_bronze already exists with ID: ae534ed4-9d68-4512-846d-69bf4152a6e4
+[2026-01-04T12:17:17.533+0000] {logging_mixin.py:188} INFO - 🔄 Updating connection json_logs_to_bronze with new sync catalog configuration
+[2026-01-04T12:17:17.540+0000] {logging_mixin.py:188} INFO - Schema discovery successful for json_logs_to_bronze
+[2026-01-04T12:17:17.540+0000] {logging_mixin.py:188} INFO - 🔧 Configuring sync catalog with 1 streams
+[2026-01-04T12:17:17.540+0000] {logging_mixin.py:188} INFO - 📋 Processing stream: user_data (first_sync: False)
+[2026-01-04T12:17:17.540+0000] {logging_mixin.py:188} INFO -   ⚠️ No source config provided, using defaults
+[2026-01-04T12:17:17.540+0000] {logging_mixin.py:188} INFO -   ✅ Final config: syncMode=full_refresh, destMode=overwrite
+[2026-01-04T12:17:17.541+0000] {logging_mixin.py:188} INFO - 🎯 Sync catalog configured with 1 streams
+[2026-01-04T12:17:17.591+0000] {logging_mixin.py:188} INFO - ✅ Connection json_logs_to_bronze updated successfully with new sync modes
+[2026-01-04T12:17:17.592+0000] {logging_mixin.py:188} INFO - 📊 Updated sync catalog: 1 streams configured
+[2026-01-04T12:17:17.592+0000] {dynamic_airbyte_dag.py:222} INFO - Connection created/found: json_logs_to_bronze
+[2026-01-04T12:17:17.604+0000] {dynamic_airbyte_dag.py:243} INFO - ✅ Successfully processed 4 sources
+[2026-01-04T12:17:17.604+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-01-04T12:17:17.609+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=setup_airbyte_resources, execution_date=20260104T121716, start_date=20260104T121716, end_date=20260104T121717
+[2026-01-04T12:17:17.619+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-04T12:17:17.631+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

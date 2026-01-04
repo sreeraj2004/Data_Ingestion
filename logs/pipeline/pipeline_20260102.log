@@ -472,3 +472,512 @@
 2026-01-02 09:54:04,214 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_095404
 2026-01-02 09:54:04,253 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_095404
 2026-01-02 09:54:04,265 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_095404
+2026-01-02 10:41:29,834 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_104129
+2026-01-02 10:41:29,850 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_104129
+2026-01-02 10:41:29,850 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_104129
+2026-01-02 10:41:29,879 - pipeline - WARNING - Skipping source mysql_sales: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $.s... - trace_id:20260102_104129
+2026-01-02 10:41:29,879 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_104129
+2026-01-02 10:41:29,908 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_104129
+2026-01-02 10:41:29,908 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_104129
+2026-01-02 10:41:29,935 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_104129
+2026-01-02 10:41:29,936 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_104129
+2026-01-02 10:41:29,962 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_104129
+2026-01-02 10:41:29,972 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_104129
+2026-01-02 10:46:29,715 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_104629
+2026-01-02 10:46:29,732 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_104629
+2026-01-02 10:46:29,732 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_104629
+2026-01-02 10:46:29,766 - pipeline - WARNING - Skipping source mysql_sales: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $.s... - trace_id:20260102_104629
+2026-01-02 10:46:29,767 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_104629
+2026-01-02 10:46:29,798 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_104629
+2026-01-02 10:46:29,798 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_104629
+2026-01-02 10:46:29,825 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_104629
+2026-01-02 10:46:29,826 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_104629
+2026-01-02 10:46:29,853 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_104629
+2026-01-02 10:46:29,865 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_104629
+2026-01-02 10:47:44,252 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_104744
+2026-01-02 10:47:44,263 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_104744
+2026-01-02 10:47:44,264 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_104744
+2026-01-02 10:47:44,289 - pipeline - WARNING - Skipping source mysql_sales: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $.s... - trace_id:20260102_104744
+2026-01-02 10:47:44,289 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_104744
+2026-01-02 10:47:44,323 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_104744
+2026-01-02 10:47:44,323 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_104744
+2026-01-02 10:47:44,349 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_104744
+2026-01-02 10:47:44,349 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_104744
+2026-01-02 10:47:44,374 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_104744
+2026-01-02 10:47:44,383 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_104744
+2026-01-02 10:50:48,409 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_105048
+2026-01-02 10:50:48,428 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_105048
+2026-01-02 10:50:48,428 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_105048
+2026-01-02 10:50:54,469 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_105048
+2026-01-02 10:50:54,470 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_105048
+2026-01-02 10:50:54,508 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_105048
+2026-01-02 10:50:54,509 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_105048
+2026-01-02 10:50:54,544 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_105048
+2026-01-02 10:50:54,545 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_105048
+2026-01-02 10:50:54,581 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_105048
+2026-01-02 10:50:54,592 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_105048
+2026-01-02 10:56:30,744 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_105630
+2026-01-02 10:56:30,776 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_105630
+2026-01-02 10:56:30,777 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_105630
+2026-01-02 10:56:30,844 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_105630
+2026-01-02 10:56:30,844 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_105630
+2026-01-02 10:56:30,882 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_105630
+2026-01-02 10:56:30,882 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_105630
+2026-01-02 10:56:30,916 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_105630
+2026-01-02 10:56:30,917 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_105630
+2026-01-02 10:56:30,952 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_105630
+2026-01-02 10:56:30,962 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_105630
+2026-01-02 11:11:23,903 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_111123
+2026-01-02 11:11:23,936 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_111123
+2026-01-02 11:11:23,936 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_111123
+2026-01-02 11:11:24,073 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_111123
+2026-01-02 11:11:24,073 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_111123
+2026-01-02 11:11:24,158 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_111123
+2026-01-02 11:11:24,158 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_111123
+2026-01-02 11:11:24,221 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_111123
+2026-01-02 11:11:24,222 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_111123
+2026-01-02 11:11:24,282 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_111123
+2026-01-02 11:11:24,293 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_111123
+2026-01-02 11:19:23,507 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_111923
+2026-01-02 11:19:23,552 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_111923
+2026-01-02 11:19:23,553 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_111923
+2026-01-02 11:19:23,726 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_111923
+2026-01-02 11:19:23,726 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_111923
+2026-01-02 11:19:23,811 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_111923
+2026-01-02 11:19:23,811 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_111923
+2026-01-02 11:19:23,872 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_111923
+2026-01-02 11:19:23,873 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_111923
+2026-01-02 11:19:23,934 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_111923
+2026-01-02 11:19:23,943 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_111923
+2026-01-02 11:27:53,603 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_112753
+2026-01-02 11:27:53,641 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_112753
+2026-01-02 11:27:53,642 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_112753
+2026-01-02 11:27:53,792 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_112753
+2026-01-02 11:27:53,792 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_112753
+2026-01-02 11:27:53,867 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_112753
+2026-01-02 11:27:53,867 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_112753
+2026-01-02 11:27:53,923 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_112753
+2026-01-02 11:27:53,923 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_112753
+2026-01-02 11:27:53,982 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_112753
+2026-01-02 11:27:53,997 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_112753
+2026-01-02 12:56:33,450 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_125633
+2026-01-02 12:56:33,572 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_125633
+2026-01-02 12:56:33,573 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_125633
+2026-01-02 12:56:33,931 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_125633
+2026-01-02 12:56:33,931 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_125633
+2026-01-02 12:56:34,053 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_125633
+2026-01-02 12:56:34,053 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_125633
+2026-01-02 12:56:34,144 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_125633
+2026-01-02 12:56:34,144 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_125633
+2026-01-02 12:56:34,224 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_125633
+2026-01-02 12:56:34,235 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_125633
+2026-01-02 13:01:51,525 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_130151
+2026-01-02 13:01:51,537 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_130151
+2026-01-02 13:01:51,537 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_130151
+2026-01-02 13:01:51,733 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_130151
+2026-01-02 13:01:51,733 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_130151
+2026-01-02 13:01:51,879 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_130151
+2026-01-02 13:01:51,879 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_130151
+2026-01-02 13:01:51,996 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_130151
+2026-01-02 13:01:51,997 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_130151
+2026-01-02 13:01:52,114 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_130151
+2026-01-02 13:01:52,125 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_130151
+2026-01-02 13:09:01,446 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_130901
+2026-01-02 13:09:01,506 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_130901
+2026-01-02 13:09:01,507 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_130901
+2026-01-02 13:09:01,745 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_130901
+2026-01-02 13:09:01,746 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_130901
+2026-01-02 13:09:01,913 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_130901
+2026-01-02 13:09:01,914 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_130901
+2026-01-02 13:09:02,049 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_130901
+2026-01-02 13:09:02,050 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_130901
+2026-01-02 13:09:02,183 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_130901
+2026-01-02 13:09:02,193 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_130901
+2026-01-02 13:16:08,138 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_131608
+2026-01-02 13:16:08,227 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_131608
+2026-01-02 13:16:08,227 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_131608
+2026-01-02 13:16:08,604 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_131608
+2026-01-02 13:16:08,604 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_131608
+2026-01-02 13:16:08,775 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_131608
+2026-01-02 13:16:08,776 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_131608
+2026-01-02 13:16:08,925 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_131608
+2026-01-02 13:16:08,925 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_131608
+2026-01-02 13:16:09,059 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_131608
+2026-01-02 13:16:09,068 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_131608
+2026-01-02 13:30:37,316 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_133037
+2026-01-02 13:30:37,363 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_133037
+2026-01-02 13:30:37,363 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_133037
+2026-01-02 13:30:37,580 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_133037
+2026-01-02 13:30:37,580 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_133037
+2026-01-02 13:30:37,694 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_133037
+2026-01-02 13:30:37,694 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_133037
+2026-01-02 13:30:37,799 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_133037
+2026-01-02 13:30:37,800 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_133037
+2026-01-02 13:30:37,899 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_133037
+2026-01-02 13:30:37,910 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_133037
+2026-01-02 13:34:21,983 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_133421
+2026-01-02 13:34:22,052 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_133421
+2026-01-02 13:34:22,052 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_133421
+2026-01-02 13:34:22,472 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_133421
+2026-01-02 13:34:22,472 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_133421
+2026-01-02 13:34:22,654 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_133421
+2026-01-02 13:34:22,654 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_133421
+2026-01-02 13:34:22,806 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_133421
+2026-01-02 13:34:22,806 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_133421
+2026-01-02 13:34:22,965 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_133421
+2026-01-02 13:34:22,977 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_133421
+2026-01-02 13:41:12,964 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_134112
+2026-01-02 13:41:13,009 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_134112
+2026-01-02 13:41:13,009 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_134112
+2026-01-02 13:41:13,320 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_134112
+2026-01-02 13:41:13,320 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_134112
+2026-01-02 13:41:13,454 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_134112
+2026-01-02 13:41:13,454 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_134112
+2026-01-02 13:41:13,571 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_134112
+2026-01-02 13:41:13,571 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_134112
+2026-01-02 13:41:13,698 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_134112
+2026-01-02 13:41:13,707 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_134112
+2026-01-02 13:47:22,697 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_134722
+2026-01-02 13:47:22,713 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_134722
+2026-01-02 13:47:22,713 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_134722
+2026-01-02 13:47:22,857 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_134722
+2026-01-02 13:47:22,858 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_134722
+2026-01-02 13:47:22,995 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_134722
+2026-01-02 13:47:22,995 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_134722
+2026-01-02 13:47:23,106 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_134722
+2026-01-02 13:47:23,107 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_134722
+2026-01-02 13:47:23,211 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_134722
+2026-01-02 13:47:23,222 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_134722
+2026-01-02 13:51:30,780 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_135130
+2026-01-02 13:51:30,837 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_135130
+2026-01-02 13:51:30,837 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_135130
+2026-01-02 13:51:31,137 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_135130
+2026-01-02 13:51:31,138 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_135130
+2026-01-02 13:51:31,334 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_135130
+2026-01-02 13:51:31,335 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_135130
+2026-01-02 13:51:31,492 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_135130
+2026-01-02 13:51:31,493 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_135130
+2026-01-02 13:51:31,641 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_135130
+2026-01-02 13:51:31,653 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_135130
+2026-01-02 13:57:22,273 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_135722
+2026-01-02 13:57:22,315 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_135722
+2026-01-02 13:57:22,315 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_135722
+2026-01-02 13:57:22,559 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_135722
+2026-01-02 13:57:22,560 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_135722
+2026-01-02 13:57:22,701 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_135722
+2026-01-02 13:57:22,701 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_135722
+2026-01-02 13:57:22,809 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_135722
+2026-01-02 13:57:22,809 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_135722
+2026-01-02 13:57:22,933 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_135722
+2026-01-02 13:57:22,944 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_135722
+2026-01-02 14:59:35,258 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_145935
+2026-01-02 14:59:35,318 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_145935
+2026-01-02 14:59:35,318 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_145935
+2026-01-02 14:59:35,555 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_145935
+2026-01-02 14:59:35,555 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_145935
+2026-01-02 14:59:35,704 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_145935
+2026-01-02 14:59:35,705 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_145935
+2026-01-02 14:59:35,845 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_145935
+2026-01-02 14:59:35,845 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_145935
+2026-01-02 14:59:35,958 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_145935
+2026-01-02 14:59:35,969 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_145935
+2026-01-02 15:03:29,285 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_150329
+2026-01-02 15:03:29,296 - pipeline - INFO - Destination created/found: ba165fc2-af04-4cc6-b079-9aed649bd43e - trace_id:20260102_150329
+2026-01-02 15:03:29,296 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_150329
+2026-01-02 15:03:29,420 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_150329
+2026-01-02 15:03:29,420 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_150329
+2026-01-02 15:03:29,528 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_150329
+2026-01-02 15:03:29,528 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_150329
+2026-01-02 15:03:29,618 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_150329
+2026-01-02 15:03:29,618 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_150329
+2026-01-02 15:03:29,713 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_150329
+2026-01-02 15:03:29,722 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_150329
+2026-01-02 15:41:49,721 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_154149
+2026-01-02 15:41:49,817 - pipeline - INFO - Destination created/found: 52dac551-01d6-4769-b81b-5f377fb86675 - trace_id:20260102_154149
+2026-01-02 15:41:49,817 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_154149
+2026-01-02 15:41:54,768 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_154149
+2026-01-02 15:41:54,768 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_154149
+2026-01-02 15:41:54,804 - pipeline - WARNING - Skipping source postgres_analytics: Source creation failed: 422 - {"message":"The provided configuration does not fulfill the specification. Errors: json schema validation failed when comparing the data to the json schema. \nErrors: $.s... - trace_id:20260102_154149
+2026-01-02 15:41:54,805 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_154149
+2026-01-02 15:42:04,624 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_154149
+2026-01-02 15:42:04,625 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_154149
+2026-01-02 15:42:10,845 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_154149
+2026-01-02 15:42:10,857 - pipeline - INFO - ✅ Successfully processed 3 sources - trace_id:20260102_154149
+2026-01-02 16:03:45,898 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_160345
+2026-01-02 16:03:45,950 - pipeline - INFO - Destination created/found: 52dac551-01d6-4769-b81b-5f377fb86675 - trace_id:20260102_160345
+2026-01-02 16:03:45,950 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_160345
+2026-01-02 16:03:46,204 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_160345
+2026-01-02 16:03:46,204 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_160345
+2026-01-02 16:03:53,299 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_160345
+2026-01-02 16:03:53,300 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_160345
+2026-01-02 16:03:53,451 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_160345
+2026-01-02 16:03:53,452 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_160345
+2026-01-02 16:03:53,610 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_160345
+2026-01-02 16:03:53,631 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_160345
+2026-01-02 16:19:59,681 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_161959
+2026-01-02 16:19:59,747 - pipeline - INFO - Destination created/found: 52dac551-01d6-4769-b81b-5f377fb86675 - trace_id:20260102_161959
+2026-01-02 16:19:59,747 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_161959
+2026-01-02 16:20:00,005 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_161959
+2026-01-02 16:20:00,005 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_161959
+2026-01-02 16:20:00,182 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_161959
+2026-01-02 16:20:00,182 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_161959
+2026-01-02 16:20:00,296 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_161959
+2026-01-02 16:20:00,297 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_161959
+2026-01-02 16:20:00,386 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_161959
+2026-01-02 16:20:00,395 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_161959
+2026-01-02 18:32:58,795 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_183258
+2026-01-02 18:32:58,813 - pipeline - INFO - Destination created/found: 52dac551-01d6-4769-b81b-5f377fb86675 - trace_id:20260102_183258
+2026-01-02 18:32:58,813 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_183258
+2026-01-02 18:32:58,991 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_183258
+2026-01-02 18:32:58,991 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_183258
+2026-01-02 18:32:59,143 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_183258
+2026-01-02 18:32:59,144 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_183258
+2026-01-02 18:32:59,257 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_183258
+2026-01-02 18:32:59,258 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_183258
+2026-01-02 18:32:59,354 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_183258
+2026-01-02 18:32:59,365 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_183258
+2026-01-02 18:48:58,394 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_184858
+2026-01-02 18:48:58,415 - pipeline - INFO - Destination created/found: 52dac551-01d6-4769-b81b-5f377fb86675 - trace_id:20260102_184858
+2026-01-02 18:48:58,415 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_184858
+2026-01-02 18:48:58,583 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_184858
+2026-01-02 18:48:58,583 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_184858
+2026-01-02 18:48:58,720 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_184858
+2026-01-02 18:48:58,720 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_184858
+2026-01-02 18:48:58,832 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_184858
+2026-01-02 18:48:58,832 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_184858
+2026-01-02 18:48:58,931 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_184858
+2026-01-02 18:48:58,942 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_184858
+2026-01-02 18:51:22,208 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_185122
+2026-01-02 18:51:22,224 - pipeline - INFO - Destination created/found: 52dac551-01d6-4769-b81b-5f377fb86675 - trace_id:20260102_185122
+2026-01-02 18:51:22,224 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_185122
+2026-01-02 18:51:22,401 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_185122
+2026-01-02 18:51:22,401 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_185122
+2026-01-02 18:51:22,525 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_185122
+2026-01-02 18:51:22,525 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_185122
+2026-01-02 18:51:22,627 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_185122
+2026-01-02 18:51:22,628 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_185122
+2026-01-02 18:51:22,711 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_185122
+2026-01-02 18:51:22,720 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_185122
+2026-01-02 18:54:12,505 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_185412
+2026-01-02 18:54:12,563 - pipeline - INFO - Destination created/found: 2fa6060b-4289-4202-a26f-0f928a441593 - trace_id:20260102_185412
+2026-01-02 18:54:12,564 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_185412
+2026-01-02 18:54:18,519 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_185412
+2026-01-02 18:54:18,519 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_185412
+2026-01-02 18:54:24,262 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_185412
+2026-01-02 18:54:24,263 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_185412
+2026-01-02 18:54:31,189 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_185412
+2026-01-02 18:54:31,190 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_185412
+2026-01-02 18:54:37,486 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_185412
+2026-01-02 18:54:37,500 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_185412
+2026-01-02 19:02:30,008 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_190230
+2026-01-02 19:02:30,062 - pipeline - INFO - Destination created/found: 2fa6060b-4289-4202-a26f-0f928a441593 - trace_id:20260102_190230
+2026-01-02 19:02:30,062 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_190230
+2026-01-02 19:02:30,332 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_190230
+2026-01-02 19:02:30,332 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_190230
+2026-01-02 19:02:30,491 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_190230
+2026-01-02 19:02:30,492 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_190230
+2026-01-02 19:02:30,612 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_190230
+2026-01-02 19:02:30,612 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_190230
+2026-01-02 19:02:30,725 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_190230
+2026-01-02 19:02:30,736 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_190230
+2026-01-02 19:07:29,778 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_190729
+2026-01-02 19:07:29,792 - pipeline - INFO - Destination created/found: 2fa6060b-4289-4202-a26f-0f928a441593 - trace_id:20260102_190729
+2026-01-02 19:07:29,793 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_190729
+2026-01-02 19:07:29,965 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_190729
+2026-01-02 19:07:29,966 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_190729
+2026-01-02 19:07:30,114 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_190729
+2026-01-02 19:07:30,114 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_190729
+2026-01-02 19:07:30,225 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_190729
+2026-01-02 19:07:30,225 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_190729
+2026-01-02 19:07:30,325 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_190729
+2026-01-02 19:07:30,334 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_190729
+2026-01-02 19:08:48,877 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_190848
+2026-01-02 19:08:48,953 - pipeline - INFO - Destination created/found: 0784cd82-d69a-4303-a06c-57383bb630a4 - trace_id:20260102_190848
+2026-01-02 19:08:48,953 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_190848
+2026-01-02 19:08:58,834 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_190848
+2026-01-02 19:08:58,834 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_190848
+2026-01-02 19:09:04,517 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_190848
+2026-01-02 19:09:04,519 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_190848
+2026-01-02 19:09:12,923 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_190848
+2026-01-02 19:09:12,924 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_190848
+2026-01-02 19:09:20,179 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_190848
+2026-01-02 19:09:20,203 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_190848
+2026-01-02 19:23:51,484 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_192351
+2026-01-02 19:23:51,567 - pipeline - INFO - Destination created/found: 0784cd82-d69a-4303-a06c-57383bb630a4 - trace_id:20260102_192351
+2026-01-02 19:23:51,567 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_192351
+2026-01-02 19:23:51,982 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_192351
+2026-01-02 19:23:51,983 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_192351
+2026-01-02 19:23:52,184 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_192351
+2026-01-02 19:23:52,184 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_192351
+2026-01-02 19:23:52,310 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_192351
+2026-01-02 19:23:52,310 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_192351
+2026-01-02 19:23:52,436 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_192351
+2026-01-02 19:23:52,448 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_192351
+2026-01-02 19:24:19,621 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_192419
+2026-01-02 19:24:19,636 - pipeline - INFO - Destination created/found: 0784cd82-d69a-4303-a06c-57383bb630a4 - trace_id:20260102_192419
+2026-01-02 19:24:19,636 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_192419
+2026-01-02 19:24:19,801 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_192419
+2026-01-02 19:24:19,802 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_192419
+2026-01-02 19:24:19,939 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_192419
+2026-01-02 19:24:19,940 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_192419
+2026-01-02 19:24:20,044 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_192419
+2026-01-02 19:24:20,045 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_192419
+2026-01-02 19:24:20,148 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_192419
+2026-01-02 19:24:20,160 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_192419
+2026-01-02 19:26:34,873 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_192634
+2026-01-02 19:26:34,942 - pipeline - INFO - Destination created/found: 0784cd82-d69a-4303-a06c-57383bb630a4 - trace_id:20260102_192634
+2026-01-02 19:26:34,943 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_192634
+2026-01-02 19:26:35,574 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_192634
+2026-01-02 19:26:35,574 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_192634
+2026-01-02 19:26:35,841 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_192634
+2026-01-02 19:26:35,842 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_192634
+2026-01-02 19:26:36,050 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_192634
+2026-01-02 19:26:36,051 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_192634
+2026-01-02 19:26:36,206 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_192634
+2026-01-02 19:26:36,289 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_192634
+2026-01-02 19:27:31,136 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_192731
+2026-01-02 19:27:31,184 - pipeline - INFO - Destination created/found: e05cf400-0ee1-4dc9-9503-cb6ad9b3568f - trace_id:20260102_192731
+2026-01-02 19:27:31,184 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_192731
+2026-01-02 19:27:37,049 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_192731
+2026-01-02 19:27:37,049 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_192731
+2026-01-02 19:27:42,883 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_192731
+2026-01-02 19:27:42,883 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_192731
+2026-01-02 19:27:49,904 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_192731
+2026-01-02 19:27:49,904 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_192731
+2026-01-02 19:27:56,081 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_192731
+2026-01-02 19:27:56,099 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_192731
+2026-01-02 19:38:18,745 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_193818
+2026-01-02 19:38:18,788 - pipeline - INFO - Destination created/found: e05cf400-0ee1-4dc9-9503-cb6ad9b3568f - trace_id:20260102_193818
+2026-01-02 19:38:18,788 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_193818
+2026-01-02 19:38:19,163 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_193818
+2026-01-02 19:38:19,163 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_193818
+2026-01-02 19:38:19,315 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_193818
+2026-01-02 19:38:19,315 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_193818
+2026-01-02 19:38:19,435 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_193818
+2026-01-02 19:38:19,435 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_193818
+2026-01-02 19:38:19,547 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_193818
+2026-01-02 19:38:19,558 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_193818
+2026-01-02 19:39:27,093 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_193927
+2026-01-02 19:39:27,143 - pipeline - INFO - Destination created/found: 58052f9d-6011-4e2e-8d08-7137ee068149 - trace_id:20260102_193927
+2026-01-02 19:39:27,143 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_193927
+2026-01-02 19:39:32,549 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_193927
+2026-01-02 19:39:32,549 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_193927
+2026-01-02 19:39:38,449 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_193927
+2026-01-02 19:39:38,450 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_193927
+2026-01-02 19:39:48,261 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_193927
+2026-01-02 19:39:48,261 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_193927
+2026-01-02 19:39:54,536 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_193927
+2026-01-02 19:39:54,553 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_193927
+2026-01-02 19:55:48,498 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_195548
+2026-01-02 19:55:48,530 - pipeline - INFO - Destination created/found: 58052f9d-6011-4e2e-8d08-7137ee068149 - trace_id:20260102_195548
+2026-01-02 19:55:48,530 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_195548
+2026-01-02 19:55:48,895 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_195548
+2026-01-02 19:55:48,895 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_195548
+2026-01-02 19:55:49,052 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_195548
+2026-01-02 19:55:49,053 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_195548
+2026-01-02 19:55:49,178 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_195548
+2026-01-02 19:55:49,178 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_195548
+2026-01-02 19:55:49,331 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_195548
+2026-01-02 19:55:49,342 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_195548
+2026-01-02 20:02:04,974 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_200204
+2026-01-02 20:02:04,991 - pipeline - INFO - Destination created/found: 58052f9d-6011-4e2e-8d08-7137ee068149 - trace_id:20260102_200204
+2026-01-02 20:02:04,991 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_200204
+2026-01-02 20:02:05,189 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_200204
+2026-01-02 20:02:05,189 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_200204
+2026-01-02 20:02:05,365 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_200204
+2026-01-02 20:02:05,366 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_200204
+2026-01-02 20:02:05,495 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_200204
+2026-01-02 20:02:05,495 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_200204
+2026-01-02 20:02:05,621 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_200204
+2026-01-02 20:02:05,634 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_200204
+2026-01-02 20:04:52,120 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_200452
+2026-01-02 20:04:52,137 - pipeline - INFO - Destination created/found: 58052f9d-6011-4e2e-8d08-7137ee068149 - trace_id:20260102_200452
+2026-01-02 20:04:52,137 - pipeline - INFO - Processing source: mysql_sales - trace_id:20260102_200452
+2026-01-02 20:04:52,303 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_200452
+2026-01-02 20:04:52,303 - pipeline - INFO - Processing source: postgres_analytics - trace_id:20260102_200452
+2026-01-02 20:04:52,428 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_200452
+2026-01-02 20:04:52,429 - pipeline - INFO - Processing source: csv_finance - trace_id:20260102_200452
+2026-01-02 20:04:52,528 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_200452
+2026-01-02 20:04:52,528 - pipeline - INFO - Processing source: json_logs - trace_id:20260102_200452
+2026-01-02 20:04:52,628 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_200452
+2026-01-02 20:04:52,638 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_200452
+2026-01-02 20:07:12,645 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_200712
+2026-01-02 20:07:12,645 - pipeline - INFO - Processing source: mysql_sales (type: mysql) - trace_id:20260102_200712
+2026-01-02 20:07:12,712 - pipeline - INFO - Destination created/found for mysql: 4ea36563-ddb6-4fa4-84c3-5d59eb8f0816 - trace_id:20260102_200712
+2026-01-02 20:07:12,848 - pipeline - INFO - Connection created/found: mysql_sales_to_mysql - trace_id:20260102_200712
+2026-01-02 20:07:12,848 - pipeline - INFO - Processing source: postgres_analytics (type: postgresql) - trace_id:20260102_200712
+2026-01-02 20:07:12,880 - pipeline - INFO - Destination created/found for postgresql: d7ea1293-83be-4d8e-be41-24ac3a1f3268 - trace_id:20260102_200712
+2026-01-02 20:07:12,968 - pipeline - INFO - Connection created/found: postgres_analytics_to_postgresql - trace_id:20260102_200712
+2026-01-02 20:07:12,968 - pipeline - INFO - Processing source: csv_finance (type: csv) - trace_id:20260102_200712
+2026-01-02 20:07:12,997 - pipeline - INFO - Destination created/found for csv: 0c22dc11-43f5-44d8-8b2b-7018174feba9 - trace_id:20260102_200712
+2026-01-02 20:07:13,072 - pipeline - INFO - Connection created/found: csv_finance_to_csv - trace_id:20260102_200712
+2026-01-02 20:07:13,072 - pipeline - INFO - Processing source: json_logs (type: json) - trace_id:20260102_200712
+2026-01-02 20:07:13,103 - pipeline - INFO - Destination created/found for json: b002f363-5611-4f48-abca-e0d78f543eeb - trace_id:20260102_200712
+2026-01-02 20:07:13,178 - pipeline - INFO - Connection created/found: json_logs_to_json - trace_id:20260102_200712
+2026-01-02 20:07:13,189 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_200712
+2026-01-02 20:12:33,449 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_201233
+2026-01-02 20:12:33,525 - pipeline - INFO - Destination created/found: 58052f9d-6011-4e2e-8d08-7137ee068149 - trace_id:20260102_201233
+2026-01-02 20:12:33,526 - pipeline - INFO - Processing source: mysql_sales (type: mysql) - trace_id:20260102_201233
+2026-01-02 20:12:33,832 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_201233
+2026-01-02 20:12:33,832 - pipeline - INFO - Processing source: postgres_analytics (type: postgresql) - trace_id:20260102_201233
+2026-01-02 20:12:33,983 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_201233
+2026-01-02 20:12:33,984 - pipeline - INFO - Processing source: csv_finance (type: csv) - trace_id:20260102_201233
+2026-01-02 20:12:34,125 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_201233
+2026-01-02 20:12:34,125 - pipeline - INFO - Processing source: json_logs (type: json) - trace_id:20260102_201233
+2026-01-02 20:12:34,283 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_201233
+2026-01-02 20:12:34,294 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_201233
+2026-01-02 20:16:46,008 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_201646
+2026-01-02 20:16:46,051 - pipeline - INFO - Destination created/found: 58052f9d-6011-4e2e-8d08-7137ee068149 - trace_id:20260102_201646
+2026-01-02 20:16:46,051 - pipeline - INFO - Processing source: mysql_sales (type: mysql) - trace_id:20260102_201646
+2026-01-02 20:16:46,222 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_201646
+2026-01-02 20:16:46,222 - pipeline - INFO - Processing source: postgres_analytics (type: postgresql) - trace_id:20260102_201646
+2026-01-02 20:16:46,334 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_201646
+2026-01-02 20:16:46,334 - pipeline - INFO - Processing source: csv_finance (type: csv) - trace_id:20260102_201646
+2026-01-02 20:16:46,427 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_201646
+2026-01-02 20:16:46,427 - pipeline - INFO - Processing source: json_logs (type: json) - trace_id:20260102_201646
+2026-01-02 20:16:46,549 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_201646
+2026-01-02 20:16:46,559 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_201646
+2026-01-02 20:21:46,904 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_202146
+2026-01-02 20:21:46,969 - pipeline - INFO - Destination created/found: 58052f9d-6011-4e2e-8d08-7137ee068149 - trace_id:20260102_202146
+2026-01-02 20:21:46,970 - pipeline - INFO - Processing source: mysql_sales (type: mysql) - trace_id:20260102_202146
+2026-01-02 20:21:47,195 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_202146
+2026-01-02 20:21:47,196 - pipeline - INFO - Processing source: postgres_analytics (type: postgresql) - trace_id:20260102_202146
+2026-01-02 20:21:47,343 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_202146
+2026-01-02 20:21:47,343 - pipeline - INFO - Processing source: csv_finance (type: csv) - trace_id:20260102_202146
+2026-01-02 20:21:47,448 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_202146
+2026-01-02 20:21:47,448 - pipeline - INFO - Processing source: json_logs (type: json) - trace_id:20260102_202146
+2026-01-02 20:21:47,571 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_202146
+2026-01-02 20:21:47,581 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_202146
+2026-01-02 20:26:34,626 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_202634
+2026-01-02 20:26:34,670 - pipeline - INFO - Destination created/found: 58052f9d-6011-4e2e-8d08-7137ee068149 - trace_id:20260102_202634
+2026-01-02 20:26:34,670 - pipeline - INFO - Processing source: mysql_sales (type: mysql) - trace_id:20260102_202634
+2026-01-02 20:26:34,923 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_202634
+2026-01-02 20:26:34,924 - pipeline - INFO - Processing source: postgres_analytics (type: postgresql) - trace_id:20260102_202634
+2026-01-02 20:26:35,059 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_202634
+2026-01-02 20:26:35,059 - pipeline - INFO - Processing source: csv_finance (type: csv) - trace_id:20260102_202634
+2026-01-02 20:26:35,166 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_202634
+2026-01-02 20:26:35,167 - pipeline - INFO - Processing source: json_logs (type: json) - trace_id:20260102_202634
+2026-01-02 20:26:35,275 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_202634
+2026-01-02 20:26:35,288 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_202634
+2026-01-02 20:30:04,711 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_203004
+2026-01-02 20:30:04,752 - pipeline - INFO - Destination created/found: 58052f9d-6011-4e2e-8d08-7137ee068149 - trace_id:20260102_203004
+2026-01-02 20:30:04,752 - pipeline - INFO - Processing source: mysql_sales (type: mysql) - trace_id:20260102_203004
+2026-01-02 20:30:04,944 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_203004
+2026-01-02 20:30:04,944 - pipeline - INFO - Processing source: postgres_analytics (type: postgresql) - trace_id:20260102_203004
+2026-01-02 20:30:05,076 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_203004
+2026-01-02 20:30:05,076 - pipeline - INFO - Processing source: csv_finance (type: csv) - trace_id:20260102_203004
+2026-01-02 20:30:05,188 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_203004
+2026-01-02 20:30:05,188 - pipeline - INFO - Processing source: json_logs (type: json) - trace_id:20260102_203004
+2026-01-02 20:30:05,301 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_203004
+2026-01-02 20:30:05,311 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_203004
+2026-01-02 20:34:19,370 - pipeline - INFO - Starting Airbyte resource setup - trace_id:20260102_203419
+2026-01-02 20:34:19,410 - pipeline - INFO - Destination created/found: 081225f8-570e-4f4f-85de-15b31249d4c7 - trace_id:20260102_203419
+2026-01-02 20:34:19,411 - pipeline - INFO - Processing source: mysql_sales (type: mysql) - trace_id:20260102_203419
+2026-01-02 20:34:19,531 - pipeline - INFO - Connection created/found: mysql_sales_to_bronze - trace_id:20260102_203419
+2026-01-02 20:34:19,531 - pipeline - INFO - Processing source: postgres_analytics (type: postgresql) - trace_id:20260102_203419
+2026-01-02 20:34:19,613 - pipeline - INFO - Connection created/found: postgres_analytics_to_bronze - trace_id:20260102_203419
+2026-01-02 20:34:19,613 - pipeline - INFO - Processing source: csv_finance (type: csv) - trace_id:20260102_203419
+2026-01-02 20:34:19,689 - pipeline - INFO - Connection created/found: csv_finance_to_bronze - trace_id:20260102_203419
+2026-01-02 20:34:19,689 - pipeline - INFO - Processing source: json_logs (type: json) - trace_id:20260102_203419
+2026-01-02 20:34:19,766 - pipeline - INFO - Connection created/found: json_logs_to_bronze - trace_id:20260102_203419
+2026-01-02 20:34:19,777 - pipeline - INFO - ✅ Successfully processed 4 sources - trace_id:20260102_203419

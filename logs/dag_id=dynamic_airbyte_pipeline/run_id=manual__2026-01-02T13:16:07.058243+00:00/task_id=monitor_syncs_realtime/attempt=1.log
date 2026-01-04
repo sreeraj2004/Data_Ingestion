@@ -1,0 +1,89 @@
+[2026-01-02T13:16:11.032+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.monitor_syncs_realtime manual__2026-01-02T13:16:07.058243+00:00 [queued]>
+[2026-01-02T13:16:11.035+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.monitor_syncs_realtime manual__2026-01-02T13:16:07.058243+00:00 [queued]>
+[2026-01-02T13:16:11.035+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T13:16:11.040+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): monitor_syncs_realtime> on 2026-01-02 13:16:07.058243+00:00
+[2026-01-02T13:16:11.041+0000] {standard_task_runner.py:60} INFO - Started process 2480 to run task
+[2026-01-02T13:16:11.043+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'monitor_syncs_realtime', 'manual__2026-01-02T13:16:07.058243+00:00', '--job-id', '158', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmpe0a_tou_']
+[2026-01-02T13:16:11.044+0000] {standard_task_runner.py:88} INFO - Job 158: Subtask monitor_syncs_realtime
+[2026-01-02T13:16:11.061+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.monitor_syncs_realtime manual__2026-01-02T13:16:07.058243+00:00 [running]> on host bc9496b6f5ca
+[2026-01-02T13:16:11.092+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='monitor_syncs_realtime' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T13:16:07.058243+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T13:16:07.058243+00:00'
+[2026-01-02T13:16:11.093+0000] {logging_mixin.py:188} INFO - ✅ Loaded config from: /opt/***/dags/pipeline-config-updated.yaml
+[2026-01-02T13:16:11.107+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-02T13:16:11.120+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"0bfab88d-c9bf-4742-b90f-004456db407e","name":"csv_finance_to_bronze","sourceId":"ee387be4-418e-4c21-b675-3d9f802f70f4","destinationId":"ba165fc2-af04-4cc6-b079-9aed649bd43e",
+[2026-01-02T13:16:11.121+0000] {logging_mixin.py:188} INFO - 🔄 Starting real-time monitoring for 5 connections
+[2026-01-02T13:16:11.121+0000] {logging_mixin.py:188} INFO - 
+🔹 Monitoring: csv_finance_to_bronze
+[2026-01-02T13:16:11.121+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-01-02T13:16:11.121+0000] {logging_mixin.py:188} INFO - 🔄 Starting real-time monitoring for connection: 0bfab88d-c9bf-4742-b90f-004456db407e
+[2026-01-02T13:16:11.121+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 0bfab88d-c9bf-4742-b90f-004456db407e
+[2026-01-02T13:16:11.136+0000] {logging_mixin.py:188} INFO - Sync trigger response: 409 - {"status":409,"type":"https://reference.airbyte.com/reference/errors#try-again-later","title":"try-again-later","detail":"Please try again later.","documentationUrl":null,"data":{"message":"A sync is already running for: 0bfab88d-c9bf-4742-b90f-004456db407e"}}
+[2026-01-02T13:16:11.136+0000] {logging_mixin.py:188} INFO - ⚠️ Sync already running for 0bfab88d-c9bf-4742-b90f-004456db407e - skipping
+[2026-01-02T13:16:11.136+0000] {logging_mixin.py:188} INFO - 🔄 Sync already running, finding active job...
+[2026-01-02T13:16:11.148+0000] {logging_mixin.py:188} INFO - ⚠️ Could not find running job for connection 0bfab88d-c9bf-4742-b90f-004456db407e
+[2026-01-02T13:16:11.148+0000] {logging_mixin.py:188} INFO - 
+🔹 Monitoring: postgres_analytics_to_bronze
+[2026-01-02T13:16:11.149+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-01-02T13:16:11.149+0000] {logging_mixin.py:188} INFO - 🔄 Starting real-time monitoring for connection: 563c8b38-7376-4045-b4a9-c4ff534d400a
+[2026-01-02T13:16:11.149+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 563c8b38-7376-4045-b4a9-c4ff534d400a
+[2026-01-02T13:16:11.169+0000] {logging_mixin.py:188} INFO - Sync trigger response: 409 - {"status":409,"type":"https://reference.airbyte.com/reference/errors#try-again-later","title":"try-again-later","detail":"Please try again later.","documentationUrl":null,"data":{"message":"A sync is already running for: 563c8b38-7376-4045-b4a9-c4ff534d400a"}}
+[2026-01-02T13:16:11.169+0000] {logging_mixin.py:188} INFO - ⚠️ Sync already running for 563c8b38-7376-4045-b4a9-c4ff534d400a - skipping
+[2026-01-02T13:16:11.169+0000] {logging_mixin.py:188} INFO - 🔄 Sync already running, finding active job...
+[2026-01-02T13:16:11.180+0000] {logging_mixin.py:188} INFO - ⚠️ Could not find running job for connection 563c8b38-7376-4045-b4a9-c4ff534d400a
+[2026-01-02T13:16:11.180+0000] {logging_mixin.py:188} INFO - 
+🔹 Monitoring: json_logs_to_bronze
+[2026-01-02T13:16:11.181+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-01-02T13:16:11.181+0000] {logging_mixin.py:188} INFO - 🔄 Starting real-time monitoring for connection: 616f15bb-9044-4aa2-9ae9-a5aaa91ce188
+[2026-01-02T13:16:11.181+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 616f15bb-9044-4aa2-9ae9-a5aaa91ce188
+[2026-01-02T13:16:11.195+0000] {logging_mixin.py:188} INFO - Sync trigger response: 409 - {"status":409,"type":"https://reference.airbyte.com/reference/errors#try-again-later","title":"try-again-later","detail":"Please try again later.","documentationUrl":null,"data":{"message":"A sync is already running for: 616f15bb-9044-4aa2-9ae9-a5aaa91ce188"}}
+[2026-01-02T13:16:11.195+0000] {logging_mixin.py:188} INFO - ⚠️ Sync already running for 616f15bb-9044-4aa2-9ae9-a5aaa91ce188 - skipping
+[2026-01-02T13:16:11.195+0000] {logging_mixin.py:188} INFO - 🔄 Sync already running, finding active job...
+[2026-01-02T13:16:11.216+0000] {logging_mixin.py:188} INFO - ⚠️ Could not find running job for connection 616f15bb-9044-4aa2-9ae9-a5aaa91ce188
+[2026-01-02T13:16:11.216+0000] {logging_mixin.py:188} INFO - 
+🔹 Monitoring: api_external_data_to_bronze
+[2026-01-02T13:16:11.216+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-01-02T13:16:11.217+0000] {logging_mixin.py:188} INFO - 🔄 Starting real-time monitoring for connection: 8d159abc-b82f-49c2-96c8-fa7ddca17297
+[2026-01-02T13:16:11.217+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 8d159abc-b82f-49c2-96c8-fa7ddca17297
+[2026-01-02T13:16:11.232+0000] {logging_mixin.py:188} INFO - Sync trigger response: 409 - {"status":409,"type":"https://reference.airbyte.com/reference/errors#try-again-later","title":"try-again-later","detail":"Please try again later.","documentationUrl":null,"data":{"message":"A sync is already running for: 8d159abc-b82f-49c2-96c8-fa7ddca17297"}}
+[2026-01-02T13:16:11.233+0000] {logging_mixin.py:188} INFO - ⚠️ Sync already running for 8d159abc-b82f-49c2-96c8-fa7ddca17297 - skipping
+[2026-01-02T13:16:11.233+0000] {logging_mixin.py:188} INFO - 🔄 Sync already running, finding active job...
+[2026-01-02T13:16:11.244+0000] {logging_mixin.py:188} INFO - ⚠️ Could not find running job for connection 8d159abc-b82f-49c2-96c8-fa7ddca17297
+[2026-01-02T13:16:11.244+0000] {logging_mixin.py:188} INFO - 
+🔹 Monitoring: mysql_sales_to_bronze
+[2026-01-02T13:16:11.244+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-01-02T13:16:11.244+0000] {logging_mixin.py:188} INFO - 🔄 Starting real-time monitoring for connection: dbd4633d-ece6-4ec6-8751-bfc611ff5aae
+[2026-01-02T13:16:11.244+0000] {logging_mixin.py:188} INFO - Triggering sync for connection dbd4633d-ece6-4ec6-8751-bfc611ff5aae
+[2026-01-02T13:16:11.260+0000] {logging_mixin.py:188} INFO - Sync trigger response: 409 - {"status":409,"type":"https://reference.airbyte.com/reference/errors#try-again-later","title":"try-again-later","detail":"Please try again later.","documentationUrl":null,"data":{"message":"A sync is already running for: dbd4633d-ece6-4ec6-8751-bfc611ff5aae"}}
+[2026-01-02T13:16:11.260+0000] {logging_mixin.py:188} INFO - ⚠️ Sync already running for dbd4633d-ece6-4ec6-8751-bfc611ff5aae - skipping
+[2026-01-02T13:16:11.260+0000] {logging_mixin.py:188} INFO - 🔄 Sync already running, finding active job...
+[2026-01-02T13:16:11.271+0000] {logging_mixin.py:188} INFO - 📊 Monitoring Job ID: 384
+[2026-01-02T13:16:11.271+0000] {logging_mixin.py:188} INFO - ⏰ Max monitoring duration: 30 minutes
+[2026-01-02T13:16:11.272+0000] {logging_mixin.py:188} INFO - 🔄 Polling every 10 seconds
+[2026-01-02T13:16:11.272+0000] {logging_mixin.py:188} INFO - ==================================================
+[2026-01-02T13:16:11.279+0000] {logging_mixin.py:188} INFO - [13:16:11] 📈 Status: RUNNING
+[2026-01-02T13:16:35.381+0000] {logging_mixin.py:188} INFO - Failed to get job status: 502
+[2026-01-02T13:16:45.398+0000] {logging_mixin.py:188} INFO - Failed to get job status: 502
+[2026-01-02T13:16:55.531+0000] {logging_mixin.py:188} INFO - Failed to get job status: 502
+[2026-01-02T13:17:05.543+0000] {logging_mixin.py:188} INFO - Failed to get job status: 502
+[2026-01-02T13:17:15.556+0000] {logging_mixin.py:188} INFO - Failed to get job status: 503
+[2026-01-02T13:17:25.566+0000] {logging_mixin.py:188} INFO - Failed to get job status: 503
+[2026-01-02T13:17:35.571+0000] {logging_mixin.py:188} INFO - Failed to get job status: 503
+[2026-01-02T13:17:45.579+0000] {logging_mixin.py:188} INFO - Failed to get job status: 503
+[2026-01-02T13:17:55.591+0000] {logging_mixin.py:188} INFO - Failed to get job status: 503
+[2026-01-02T13:18:05.597+0000] {logging_mixin.py:188} INFO - Failed to get job status: 503
+[2026-01-02T13:22:36.326+0000] {logging_mixin.py:188} INFO - [13:22:36] 📈 Status: SUCCEEDED
+[2026-01-02T13:22:36.326+0000] {logging_mixin.py:188} INFO - [13:22:36] ✅ mysql_sales_to_bronze (dbd4633d-ece6-4ec6-8751-bfc611ff5aae) Sync completed successfully!
+[2026-01-02T13:22:36.326+0000] {logging_mixin.py:188} INFO - 📊 Total records synced: 0
+[2026-01-02T13:22:36.327+0000] {logging_mixin.py:188} INFO - ⏱️ Duration: 0:06:25.055161
+[2026-01-02T13:22:36.327+0000] {logging_mixin.py:188} INFO - 
+============================================================
+[2026-01-02T13:22:36.327+0000] {logging_mixin.py:188} INFO - 📊 MONITORING SUMMARY
+[2026-01-02T13:22:36.327+0000] {logging_mixin.py:188} INFO - ============================================================
+[2026-01-02T13:22:36.327+0000] {logging_mixin.py:188} INFO - ❌ csv_finance_to_bronze: FAILED | 0 records | N/A
+[2026-01-02T13:22:36.327+0000] {logging_mixin.py:188} INFO - ❌ postgres_analytics_to_bronze: FAILED | 0 records | N/A
+[2026-01-02T13:22:36.328+0000] {logging_mixin.py:188} INFO - ❌ json_logs_to_bronze: FAILED | 0 records | N/A
+[2026-01-02T13:22:36.328+0000] {logging_mixin.py:188} INFO - ❌ api_external_data_to_bronze: FAILED | 0 records | N/A
+[2026-01-02T13:22:36.328+0000] {logging_mixin.py:188} INFO - ✅ mysql_sales_to_bronze: SUCCEEDED | 0 records | 0:06:25.055161
+[2026-01-02T13:22:36.328+0000] {python.py:201} INFO - Done. Returned value was: [{'status': 'failed', 'error': 'Could not find running job', 'connection_name': 'csv_finance_to_bronze'}, {'status': 'failed', 'error': 'Could not find running job', 'connection_name': 'postgres_analytics_to_bronze'}, {'status': 'failed', 'error': 'Could not find running job', 'connection_name': 'json_logs_to_bronze'}, {'status': 'failed', 'error': 'Could not find running job', 'connection_name': 'api_external_data_to_bronze'}, {'status': 'succeeded', 'job_id': 384, 'records_synced': 0, 'duration': '0:06:25.055161', 'connection_name': 'mysql_sales_to_bronze'}]
+[2026-01-02T13:22:36.340+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=monitor_syncs_realtime, execution_date=20260102T131607, start_date=20260102T131611, end_date=20260102T132236
+[2026-01-02T13:22:36.371+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-02T13:22:36.379+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

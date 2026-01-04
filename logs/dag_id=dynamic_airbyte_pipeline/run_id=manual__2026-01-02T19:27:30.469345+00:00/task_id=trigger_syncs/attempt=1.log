@@ -1,0 +1,32 @@
+[2026-01-02T19:27:57.229+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T19:27:30.469345+00:00 [queued]>
+[2026-01-02T19:27:57.232+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T19:27:30.469345+00:00 [queued]>
+[2026-01-02T19:27:57.233+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-01-02T19:27:57.238+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): trigger_syncs> on 2026-01-02 19:27:30.469345+00:00
+[2026-01-02T19:27:57.240+0000] {standard_task_runner.py:60} INFO - Started process 8495 to run task
+[2026-01-02T19:27:57.242+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'dynamic_airbyte_pipeline', 'trigger_syncs', 'manual__2026-01-02T19:27:30.469345+00:00', '--job-id', '223', '--raw', '--subdir', 'DAGS_FOLDER/dynamic_airbyte_dag.py', '--cfg-path', '/tmp/tmp815wu18t']
+[2026-01-02T19:27:57.243+0000] {standard_task_runner.py:88} INFO - Job 223: Subtask trigger_syncs
+[2026-01-02T19:27:57.261+0000] {task_command.py:423} INFO - Running <TaskInstance: dynamic_airbyte_pipeline.trigger_syncs manual__2026-01-02T19:27:30.469345+00:00 [running]> on host bc9496b6f5ca
+[2026-01-02T19:27:57.292+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='dynamic_airbyte_pipeline' AIRFLOW_CTX_TASK_ID='trigger_syncs' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T19:27:30.469345+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T19:27:30.469345+00:00'
+[2026-01-02T19:27:57.293+0000] {logging_mixin.py:188} INFO - ✅ Using Airbyte without authentication (local mode)
+[2026-01-02T19:27:57.304+0000] {logging_mixin.py:188} INFO - List connections response: 200 - {"data":[{"connectionId":"6f484a21-92f4-42ad-8aab-65badb6899b0","name":"json_logs_to_bronze","sourceId":"d1bc8d3b-72eb-4b0d-8e18-3abe0828df9f","destinationId":"e05cf400-0ee1-4dc9-9503-cb6ad9b3568f","w
+[2026-01-02T19:27:57.304+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: json_logs_to_bronze (6f484a21-92f4-42ad-8aab-65badb6899b0)
+[2026-01-02T19:27:57.304+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 6f484a21-92f4-42ad-8aab-65badb6899b0
+[2026-01-02T19:27:57.428+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":489,"status":"running","jobType":"sync","startTime":"2026-01-02T19:27:57Z","connectionId":"6f484a21-92f4-42ad-8aab-65badb6899b0","duration":"PT0S"}
+[2026-01-02T19:27:57.429+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for json_logs_to_bronze
+[2026-01-02T19:27:57.429+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: mysql_sales_to_bronze (e8a35776-c0c5-4ca7-8d33-6a44f33aa0d5)
+[2026-01-02T19:27:57.429+0000] {logging_mixin.py:188} INFO - Triggering sync for connection e8a35776-c0c5-4ca7-8d33-6a44f33aa0d5
+[2026-01-02T19:27:57.645+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":490,"status":"running","jobType":"sync","startTime":"2026-01-02T19:27:57Z","connectionId":"e8a35776-c0c5-4ca7-8d33-6a44f33aa0d5","duration":"PT0S"}
+[2026-01-02T19:27:57.645+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for mysql_sales_to_bronze
+[2026-01-02T19:27:57.645+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: csv_finance_to_bronze (b3678eb7-6582-4ff0-895d-a6ba88f1407c)
+[2026-01-02T19:27:57.645+0000] {logging_mixin.py:188} INFO - Triggering sync for connection b3678eb7-6582-4ff0-895d-a6ba88f1407c
+[2026-01-02T19:27:58.195+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":491,"status":"running","jobType":"sync","startTime":"2026-01-02T19:27:57Z","connectionId":"b3678eb7-6582-4ff0-895d-a6ba88f1407c","duration":"PT1S"}
+[2026-01-02T19:27:58.196+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for csv_finance_to_bronze
+[2026-01-02T19:27:58.196+0000] {logging_mixin.py:188} INFO - Triggering sync for connection: postgres_analytics_to_bronze (827e748d-5de1-4571-9aa1-036bf5b3e433)
+[2026-01-02T19:27:58.196+0000] {logging_mixin.py:188} INFO - Triggering sync for connection 827e748d-5de1-4571-9aa1-036bf5b3e433
+[2026-01-02T19:27:58.760+0000] {logging_mixin.py:188} INFO - Sync trigger response: 200 - {"jobId":492,"status":"running","jobType":"sync","startTime":"2026-01-02T19:27:58Z","connectionId":"827e748d-5de1-4571-9aa1-036bf5b3e433","duration":"PT0S"}
+[2026-01-02T19:27:58.760+0000] {logging_mixin.py:188} INFO - ✅ Sync triggered for postgres_analytics_to_bronze
+[2026-01-02T19:27:58.760+0000] {logging_mixin.py:188} INFO - ✅ Successfully processed 4 connections
+[2026-01-02T19:27:58.761+0000] {python.py:201} INFO - Done. Returned value was: [{'connection_id': '6f484a21-92f4-42ad-8aab-65badb6899b0', 'connection_name': 'json_logs_to_bronze', 'job_id': 489, 'status': 'triggered'}, {'connection_id': 'e8a35776-c0c5-4ca7-8d33-6a44f33aa0d5', 'connection_name': 'mysql_sales_to_bronze', 'job_id': 490, 'status': 'triggered'}, {'connection_id': 'b3678eb7-6582-4ff0-895d-a6ba88f1407c', 'connection_name': 'csv_finance_to_bronze', 'job_id': 491, 'status': 'triggered'}, {'connection_id': '827e748d-5de1-4571-9aa1-036bf5b3e433', 'connection_name': 'postgres_analytics_to_bronze', 'job_id': 492, 'status': 'triggered'}]
+[2026-01-02T19:27:58.772+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=dynamic_airbyte_pipeline, task_id=trigger_syncs, execution_date=20260102T192730, start_date=20260102T192757, end_date=20260102T192758
+[2026-01-02T19:27:58.813+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-01-02T19:27:58.826+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check
